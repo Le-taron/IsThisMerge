@@ -170,15 +170,16 @@
     <div id="game-container">
 
         <!-- 타이틀 화면 -->
-        <div id="title-screen" class="absolute inset-0 bg-[#1a1525] z-50 flex flex-col items-center justify-center pointer-events-auto transition-opacity duration-300">
-            <div id="title-logo-container" class="mb-[5cqh] flex items-center justify-center relative w-full h-[25cqh]">
+        <div id="title-screen" class="absolute inset-0 bg-[#1a1525] z-50 flex flex-col items-center justify-center pointer-events-auto transition-opacity duration-300 overflow-hidden">
+            <img id="title-bg-img" class="hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0" style="image-rendering: pixelated; object-fit: cover;">
+            <div id="title-logo-container" class="relative z-10 mb-[5cqh] flex items-center justify-center w-full h-[25cqh]">
                 <h1 id="title-logo-text" class="font-black text-transparent bg-clip-text bg-gradient-to-b from-[#fde047] to-[#dca773] drop-shadow-2xl text-center leading-none" style="font-size: 14cqh; -webkit-text-stroke: 0.02em #5a4231;">
                     Is This<br>Merge?
                 </h1>
                 <img id="title-logo-img" class="hidden absolute object-contain" style="image-rendering: pixelated; max-width: 100%; max-height: 100%;">
             </div>
             
-            <div class="flex flex-col gap-[2.2cqh] w-[60cqw] max-w-[400px]">
+            <div class="relative z-10 flex flex-col gap-[2.2cqh] w-[60cqw] max-w-[400px]">
                 <button id="btn-title-play" class="parchment-theme font-black rounded-[3cqh] shadow-xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center border-[#dca773] relative overflow-hidden" style="height: 10cqh; font-size: 4cqh; border-width: 0.6cqh;">
                     <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">플레이</span>
                 </button>
@@ -213,11 +214,11 @@
             
             <!-- 상단 부문 구분 탭 -->
             <div class="flex gap-[2cqw] w-[85cqw] max-w-[720px] mb-[1.5cqh] shrink-0">
-                <button id="tab-history-classic" class="flex-1 parchment-theme font-black py-[1.6cqh] rounded-2xl border-[#dca773] shadow-md transition-all active:scale-95" style="font-size: 3.2cqh; border-width: 0.4cqh;">
-                    클래식 부문
+                <button id="tab-history-classic" class="relative flex-1 parchment-theme font-black py-[1.6cqh] rounded-2xl border-[#dca773] shadow-md transition-all active:scale-95 overflow-hidden" style="font-size: 3.2cqh; border-width: 0.4cqh;">
+                    <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">클래식 부문</span>
                 </button>
-                <button id="tab-history-custom" class="flex-1 bg-slate-800/80 text-white/70 font-black py-[1.6cqh] rounded-2xl border-slate-600 shadow-md transition-all active:scale-95" style="font-size: 3.2cqh; border-width: 0.4cqh;">
-                    커스텀 부문
+                <button id="tab-history-custom" class="relative flex-1 bg-slate-800/80 text-white/70 font-black py-[1.6cqh] rounded-2xl border-slate-600 shadow-md transition-all active:scale-95 overflow-hidden" style="font-size: 3.2cqh; border-width: 0.4cqh;">
+                    <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">커스텀 부문</span>
                 </button>
             </div>
             
@@ -296,14 +297,14 @@
 
         <!-- 룰 설정 모달 (새 게임 전용) -->
         <div id="rule-modal" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-[60] flex items-center justify-center pointer-events-auto opacity-0 transition-opacity duration-300">
-            <div class="parchment-theme w-[80%] max-w-3xl aspect-[5/3] rounded-3xl shadow-2xl relative flex flex-col p-[4cqh] border-[#8b5a2b] transform scale-95 transition-transform duration-300" style="border-width: var(--popup-border, 6px);">
-                <h2 class="text-[#5a4231] font-black text-center mb-[2cqh]" style="font-size: 5cqh; -webkit-text-stroke: 0.02em transparent;">새 게임 설정</h2>
+            <div id="rule-content" class="parchment-theme w-[80%] max-w-3xl aspect-[5/3] rounded-3xl shadow-2xl relative flex flex-col p-[4cqh] border-[#8b5a2b] transform scale-95 transition-transform duration-300" style="border-width: var(--popup-border, 6px);">
+                <h2 class="relative z-10 text-[#5a4231] font-black text-center mb-[2cqh]" style="font-size: 5cqh; -webkit-text-stroke: 0.02em transparent;">새 게임 설정</h2>
                 
-                <div class="flex-1 flex gap-[4cqw] min-h-0">
+                <div class="relative z-10 flex-1 flex gap-[4cqw] min-h-0">
                     <!-- Left: Options -->
                     <div class="flex-1 flex flex-col gap-[2cqh] border-r-2 border-[#dca773]/50 pr-[4cqw] overflow-y-auto">
-                        <button id="rule-mode-btn" class="w-full bg-[#dca773] text-white font-black py-[1.5cqh] rounded-xl shadow-md active:scale-95 transition-all" style="font-size: 3cqh; -webkit-text-stroke: 0.02em transparent;">
-                            모드: 클래식
+                        <button id="rule-mode-btn" class="relative w-full bg-[#dca773] text-white font-black py-[1.5cqh] rounded-xl shadow-md active:scale-95 transition-all overflow-hidden" style="font-size: 3cqh; -webkit-text-stroke: 0.02em transparent;">
+                            <span id="rule-mode-btn-text" class="relative z-10">모드: 클래식</span>
                         </button>
                         
                         <div id="custom-options" class="hidden flex-col gap-[3cqh] mt-[2cqh]">
@@ -331,9 +332,13 @@
                 </div>
                 
                 <!-- Bottom: Start / Cancel -->
-                <div class="flex justify-center gap-[4cqw] mt-[3cqh] shrink-0">
-                    <button id="btn-rule-cancel" class="bg-slate-300 text-slate-800 rounded-xl font-black py-[1.5cqh] px-[5cqw] active:scale-95 transition-transform" style="font-size: 3cqh; -webkit-text-stroke: 0.02em transparent;">취소</button>
-                    <button id="btn-rule-start" class="bg-[#dca773] text-white rounded-xl font-black py-[1.5cqh] px-[8cqw] active:scale-95 transition-transform shadow-md" style="font-size: 3cqh; -webkit-text-stroke: 0.02em transparent;">시작하기</button>
+                <div class="relative z-10 flex justify-center gap-[4cqw] mt-[3cqh] shrink-0">
+                    <button id="btn-rule-cancel" class="relative bg-slate-300 text-slate-800 rounded-xl font-black py-[1.5cqh] px-[5cqw] active:scale-95 transition-transform overflow-hidden" style="font-size: 3cqh; -webkit-text-stroke: 0.02em transparent;">
+                        <span class="relative z-10">취소</span>
+                    </button>
+                    <button id="btn-rule-start" class="relative bg-[#dca773] text-white rounded-xl font-black py-[1.5cqh] px-[8cqw] active:scale-95 transition-transform shadow-md overflow-hidden" style="font-size: 3cqh; -webkit-text-stroke: 0.02em transparent;">
+                        <span class="relative z-10">시작하기</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -557,7 +562,8 @@
     messagingSenderId: "1086307366548",
     appId: "1:1086307366548:web:61e24e368448beb739e681"
   };
-        
+
+
         let db = null;
         let isFirebaseReady = false;
 
@@ -586,6 +592,8 @@
         let uiConfig = {};
         let soundConfig = {};
         const loadedSounds = {};
+        let gameBgImg = null;
+        let gameTileImg = null;
 
         let ruleDescriptions = {
             classic: "기본적인 6x6 필드에서 스킬을 활용하여 플레이하는 클래식 모드입니다.",
@@ -630,12 +638,18 @@
         }
 
         function applyBgTexture(el, config, disabledConfig = null, activeConfig = null) {
-            if (!el || !isValidPath(config)) return;
+            const hasNormal = isValidPath(config);
+            const hasDisabled = isValidPath(disabledConfig);
+            const hasActive = isValidPath(activeConfig);
+            if (!el || (!hasNormal && !hasActive)) return;
+
+            const primaryPath = hasNormal ? config.path : activeConfig.path;
             const img = new Image();
-            img.src = config.path;
+            img.src = primaryPath;
             img.onload = () => {
-                el.classList.remove('parchment-theme', 'bg-slate-300', 'bg-[#dca773]', 'bg-white', 'hover:bg-slate-100');
-                el.classList.add('has-ui-texture');
+                if (!el.classList.contains('absolute') && !el.classList.contains('fixed')) {
+                    el.classList.add('relative');
+                }
                 el.style.isolation = 'isolate';
 
                 let bgImg = el.querySelector('.bg-texture-img');
@@ -644,56 +658,80 @@
                     bgImg.className = 'bg-texture-img absolute pointer-events-none z-[-1]';
                     el.appendChild(bgImg);
                 }
-                
-                bgImg.dataset.normalSrc = config.path;
-                bgImg.dataset.normalScale = config.scale;
-                if (isValidPath(disabledConfig)) {
+
+                if (hasNormal) {
+                    bgImg.dataset.normalSrc = config.path;
+                    bgImg.dataset.normalScale = config.scale !== undefined ? config.scale : 100;
+                } else {
+                    delete bgImg.dataset.normalSrc;
+                    delete bgImg.dataset.normalScale;
+                }
+                if (hasDisabled) {
                     bgImg.dataset.disabledSrc = disabledConfig.path;
-                    bgImg.dataset.disabledScale = disabledConfig.scale;
+                    bgImg.dataset.disabledScale = disabledConfig.scale !== undefined ? disabledConfig.scale : 100;
+                } else {
+                    delete bgImg.dataset.disabledSrc;
+                    delete bgImg.dataset.disabledScale;
                 }
-                if (isValidPath(activeConfig)) {
+                if (hasActive) {
                     bgImg.dataset.activeSrc = activeConfig.path;
-                    bgImg.dataset.activeScale = activeConfig.scale;
+                    bgImg.dataset.activeScale = activeConfig.scale !== undefined ? activeConfig.scale : 100;
+                } else {
+                    delete bgImg.dataset.activeSrc;
+                    delete bgImg.dataset.activeScale;
                 }
-                
-                bgImg.src = config.path;
-                bgImg.style.width = `${config.scale}%`;
-                bgImg.style.height = `${config.scale}%`;
+
                 bgImg.style.left = '50%';
                 bgImg.style.top = '50%';
                 bgImg.style.transform = 'translate(-50%, -50%)';
                 bgImg.style.imageRendering = 'pixelated';
                 bgImg.style.objectFit = 'contain';
-                
-                el.style.borderWidth = '0px';
+
+                setSkillState(el, el.dataset.textureState || 'normal');
             };
         }
 
         function applyIconTexture(el, config, fallbackEmoji) {
             if (!el) return;
             if (isValidPath(config)) {
-                el.innerHTML = `<img src="${config.path}" style="width: ${config.scale}%; height: ${config.scale}%; object-fit: contain; position: relative; z-index: 10; image-rendering: pixelated;" onerror="this.outerHTML='${fallbackEmoji}'">`;
+                const scale = config.scale !== undefined ? config.scale : 60;
+                el.innerHTML = `<img src="${config.path}" style="width: ${scale}%; height: ${scale}%; object-fit: contain; position: relative; z-index: 10; image-rendering: pixelated;" onerror="this.outerHTML='${fallbackEmoji}'">`;
             } else {
                 el.innerText = fallbackEmoji;
             }
         }
         
         function setSkillState(btn, state) {
+            if (!btn) return;
+            btn.dataset.textureState = state;
             const bgImg = btn.querySelector('.bg-texture-img');
-            if (bgImg) {
-                if (state === 'disabled' && bgImg.dataset.disabledSrc) {
-                    bgImg.src = bgImg.dataset.disabledSrc;
-                    bgImg.style.width = `${bgImg.dataset.disabledScale}%`;
-                    bgImg.style.height = `${bgImg.dataset.disabledScale}%`;
-                } else if (state === 'active' && bgImg.dataset.activeSrc) {
-                    bgImg.src = bgImg.dataset.activeSrc;
-                    bgImg.style.width = `${bgImg.dataset.activeScale}%`;
-                    bgImg.style.height = `${bgImg.dataset.activeScale}%`;
-                } else {
-                    bgImg.src = bgImg.dataset.normalSrc;
-                    bgImg.style.width = `${bgImg.dataset.normalScale}%`;
-                    bgImg.style.height = `${bgImg.dataset.normalScale}%`;
-                }
+            if (!bgImg) return;
+
+            let targetSrc = null;
+            let targetScale = 100;
+
+            if (state === 'disabled' && bgImg.dataset.disabledSrc) {
+                targetSrc = bgImg.dataset.disabledSrc;
+                targetScale = bgImg.dataset.disabledScale || 100;
+            } else if (state === 'active' && bgImg.dataset.activeSrc) {
+                targetSrc = bgImg.dataset.activeSrc;
+                targetScale = bgImg.dataset.activeScale || 100;
+            } else if (bgImg.dataset.normalSrc) {
+                targetSrc = bgImg.dataset.normalSrc;
+                targetScale = bgImg.dataset.normalScale || 100;
+            }
+
+            if (targetSrc) {
+                bgImg.src = targetSrc;
+                bgImg.style.width = `${targetScale}%`;
+                bgImg.style.height = `${targetScale}%`;
+                bgImg.classList.remove('hidden');
+                btn.classList.remove('parchment-theme', 'bg-slate-300', 'bg-[#dca773]', 'bg-slate-700', 'bg-slate-800/80', 'bg-white', 'hover:bg-slate-100');
+                btn.classList.add('has-ui-texture');
+                btn.style.borderWidth = '0px';
+            } else {
+                bgImg.classList.add('hidden');
+                btn.classList.remove('has-ui-texture');
             }
         }
 
@@ -707,11 +745,45 @@
                 if (isValidPath(uiConfig.titleLogo)) {
                     const logoImg = document.getElementById('title-logo-img');
                     const logoText = document.getElementById('title-logo-text');
+                    const logoScale = uiConfig.titleLogo.scale !== undefined ? uiConfig.titleLogo.scale : 100;
                     logoImg.src = uiConfig.titleLogo.path;
-                    logoImg.style.width = `${uiConfig.titleLogo.scale}%`;
-                    logoImg.style.height = `${uiConfig.titleLogo.scale}%`;
+                    logoImg.style.width = `${logoScale}%`;
+                    logoImg.style.height = `${logoScale}%`;
                     logoImg.classList.remove('hidden');
                     logoText.classList.add('hidden');
+                }
+
+                if (isValidPath(uiConfig.titleBg)) {
+                    const bgTestImg = new Image();
+                    bgTestImg.src = uiConfig.titleBg.path;
+                    bgTestImg.onload = () => {
+                        const titleBgEl = document.getElementById('title-bg-img');
+                        if (titleBgEl) {
+                            const bgScale = uiConfig.titleBg.scale !== undefined ? uiConfig.titleBg.scale : 100;
+                            titleBgEl.src = uiConfig.titleBg.path;
+                            titleBgEl.style.width = `${bgScale}%`;
+                            titleBgEl.style.height = `${bgScale}%`;
+                            titleBgEl.classList.remove('hidden');
+                        }
+                    };
+                }
+
+                if (isValidPath(uiConfig.gameBg)) {
+                    const img = new Image();
+                    img.src = uiConfig.gameBg.path;
+                    img.onload = () => {
+                        gameBgImg = img;
+                        if (currentDetailRecord) drawHistoryBoard(currentDetailRecord);
+                    };
+                }
+
+                if (isValidPath(uiConfig.gameTile)) {
+                    const img = new Image();
+                    img.src = uiConfig.gameTile.path;
+                    img.onload = () => {
+                        gameTileImg = img;
+                        if (currentDetailRecord) drawHistoryBoard(currentDetailRecord);
+                    };
                 }
 
                 applyBgTexture(document.getElementById('dictionary-btn'), uiConfig.dictBtn);
@@ -732,6 +804,16 @@
                 applyBgTexture(document.getElementById('btn-title-help'), uiConfig.titleHelpBtn);
                 applyBgTexture(document.getElementById('restart-btn'), uiConfig.titlePlayBtn);
 
+                // 플레이 기록 부문 버튼 (비활성 / 활성 별도 반영)
+                applyBgTexture(document.getElementById('tab-history-classic'), uiConfig.historyTabBtn, null, uiConfig.historyTabBtnActive);
+                applyBgTexture(document.getElementById('tab-history-custom'), uiConfig.historyTabBtn, null, uiConfig.historyTabBtnActive);
+
+                // 게임 룰 설정 팝업창 및 버튼들
+                applyBgTexture(document.getElementById('rule-content'), uiConfig.rulePopup);
+                applyBgTexture(document.getElementById('rule-mode-btn'), uiConfig.ruleModeBtn, null, uiConfig.ruleModeBtnCustom);
+                applyBgTexture(document.getElementById('btn-rule-cancel'), uiConfig.ruleCancelBtn);
+                applyBgTexture(document.getElementById('btn-rule-start'), uiConfig.ruleStartBtn);
+
                 applyIconTexture(document.getElementById('skill-pin-icon'), uiConfig.skillPinIcon, '📌');
                 applyIconTexture(document.getElementById('skill-hammer-icon'), uiConfig.skillHammerIcon, '⛏️');
                 applyIconTexture(document.getElementById('skill-swap-icon'), uiConfig.skillSwapIcon, '🔁');
@@ -739,6 +821,53 @@
                 applyIconTexture(document.getElementById('dict-btn-icon'), uiConfig.dictBtnIcon, '📖');
             } catch (error) {
                 console.log('ui.json Load Failed:', error);
+            }
+        }
+
+        function drawGameBackground(targetCtx, width, height) {
+            targetCtx.fillStyle = '#3a3246';
+            targetCtx.fillRect(0, 0, width, height);
+
+            if (gameBgImg && gameBgImg.complete && gameBgImg.naturalWidth > 0) {
+                const scale = (uiConfig.gameBg && uiConfig.gameBg.scale !== undefined) ? uiConfig.gameBg.scale / 100 : 1.0;
+                const imgRatio = gameBgImg.naturalWidth / gameBgImg.naturalHeight;
+                const canvasRatio = width / height;
+                let drawW, drawH;
+
+                if (imgRatio > canvasRatio) {
+                    drawH = height * scale;
+                    drawW = drawH * imgRatio;
+                } else {
+                    drawW = width * scale;
+                    drawH = drawW / imgRatio;
+                }
+
+                const drawX = (width - drawW) / 2;
+                const drawY = (height - drawH) / 2;
+                targetCtx.drawImage(gameBgImg, drawX, drawY, drawW, drawH);
+            }
+        }
+
+        function drawGridTile(targetCtx, r, c, x, y, sW, sH, boardScale) {
+            if (gameTileImg && gameTileImg.complete && gameTileImg.naturalWidth > 0) {
+                const scale = (uiConfig.gameTile && uiConfig.gameTile.scale !== undefined) ? uiConfig.gameTile.scale / 100 : 1.0;
+                const drawW = sW * scale;
+                const drawH = sH * scale;
+                targetCtx.drawImage(gameTileImg, x - drawW / 2, y - drawH / 2, drawW, drawH);
+            } else {
+                targetCtx.beginPath();
+                targetCtx.moveTo(x, y - sH / 2);
+                targetCtx.lineTo(x + sW / 2, y);
+                targetCtx.lineTo(x, y + sH / 2);
+                targetCtx.lineTo(x - sW / 2, y);
+                targetCtx.closePath();
+
+                targetCtx.fillStyle = (r + c) % 2 === 0 ? '#554a63' : '#5f536e';
+                targetCtx.fill();
+                targetCtx.strokeStyle = '#473d54';
+                targetCtx.lineWidth = 2 * boardScale;
+                targetCtx.lineJoin = 'round';
+                targetCtx.stroke();
             }
         }
 
@@ -889,18 +1018,41 @@
             }, 300);
         }
 
+        function setHistoryTabVisual(tabEl, isActive) {
+            setSkillState(tabEl, isActive ? 'active' : 'normal');
+            const hasTex = tabEl.classList.contains('has-ui-texture');
+
+            if (isActive) {
+                if (!hasTex) {
+                    tabEl.classList.add('parchment-theme', 'border-[#dca773]');
+                    tabEl.classList.remove('bg-slate-800/80', 'border-slate-600');
+                    tabEl.style.borderWidth = '0.4cqh';
+                }
+                tabEl.classList.remove('text-white/70');
+                tabEl.classList.add('text-[#5a4231]');
+            } else {
+                if (!hasTex) {
+                    tabEl.classList.remove('parchment-theme', 'border-[#dca773]');
+                    tabEl.classList.add('bg-slate-800/80', 'border-slate-600');
+                    tabEl.style.borderWidth = '0.4cqh';
+                }
+                tabEl.classList.remove('text-[#5a4231]');
+                tabEl.classList.add('text-white/70');
+            }
+        }
+
         function updateHistoryTabsUI() {
             const classicTab = document.getElementById('tab-history-classic');
             const customTab = document.getElementById('tab-history-custom');
             const sortInfo = document.getElementById('history-sort-info');
 
             if (currentHistoryTab === 'classic') {
-                classicTab.className = 'flex-1 parchment-theme font-black py-[1.6cqh] rounded-2xl border-[#dca773] shadow-md transition-all active:scale-95';
-                customTab.className = 'flex-1 bg-slate-800/80 text-white/70 font-black py-[1.6cqh] rounded-2xl border-slate-600 shadow-md transition-all active:scale-95';
+                setHistoryTabVisual(classicTab, true);
+                setHistoryTabVisual(customTab, false);
                 sortInfo.innerText = '최고 점수 순 · 최대 20개 저장';
             } else {
-                customTab.className = 'flex-1 parchment-theme font-black py-[1.6cqh] rounded-2xl border-[#dca773] shadow-md transition-all active:scale-95';
-                classicTab.className = 'flex-1 bg-slate-800/80 text-white/70 font-black py-[1.6cqh] rounded-2xl border-slate-600 shadow-md transition-all active:scale-95';
+                setHistoryTabVisual(classicTab, false);
+                setHistoryTabVisual(customTab, true);
                 sortInfo.innerText = '최신 순 · 최대 20개 저장';
             }
         }
@@ -926,7 +1078,7 @@
                 const dateStr = formatRecordDate(record.timestamp);
 
                 const card = document.createElement('button');
-                card.className = 'w-full parchment-theme rounded-2xl px-[3cqw] py-[2cqh] border-[#dca773] shadow-lg flex items-center justify-between text-left hover:brightness-105 active:scale-[0.99] transition-all shrink-0';
+                card.className = 'relative w-full parchment-theme rounded-2xl px-[3cqw] py-[2cqh] border-[#dca773] shadow-lg flex items-center justify-between text-left hover:brightness-105 active:scale-[0.99] transition-all shrink-0 overflow-hidden';
                 card.style.borderWidth = '0.4cqh';
 
                 let badgeColor = 'bg-[#5a4231] text-white';
@@ -941,7 +1093,7 @@
                     : '';
 
                 card.innerHTML = `
-                    <div class="flex items-center gap-[2.5cqw]">
+                    <div class="relative z-10 flex items-center gap-[2.5cqw]">
                         <div class="${badgeColor} font-black rounded-xl flex items-center justify-center shrink-0 shadow-sm" style="width: 6.5cqh; height: 6.5cqh; font-size: 2.8cqh;">
                             #${index + 1}
                         </div>
@@ -955,8 +1107,12 @@
                             </div>
                         </div>
                     </div>
-                    <span class="text-[#8b5a2b] font-black ml-[2cqw]" style="font-size: 3cqh;">▶</span>
+                    <span class="relative z-10 text-[#8b5a2b] font-black ml-[2cqw]" style="font-size: 3cqh;">▶</span>
                 `;
+
+                if (uiConfig && isValidPath(uiConfig.historySlotBtn)) {
+                    applyBgTexture(card, uiConfig.historySlotBtn);
+                }
 
                 card.onclick = () => openHistoryDetail(record, index + 1);
                 container.appendChild(card);
@@ -973,8 +1129,7 @@
             const hCtx = hCanvas.getContext('2d', { alpha: false });
             hCtx.imageSmoothingEnabled = false;
 
-            hCtx.fillStyle = '#3a3246';
-            hCtx.fillRect(0, 0, hCanvas.width, hCanvas.height);
+            drawGameBackground(hCtx, hCanvas.width, hCanvas.height);
 
             const rGridSize = record.gridSize || 6;
             const totalGridHeight = hCanvas.height * 0.81;
@@ -992,19 +1147,7 @@
                     const x = bOriginX + (c - r) * (sW / 2);
                     const y = bOriginY + (c + r) * (sH / 2);
 
-                    hCtx.beginPath();
-                    hCtx.moveTo(x, y - sH / 2);
-                    hCtx.lineTo(x + sW / 2, y);
-                    hCtx.lineTo(x, y + sH / 2);
-                    hCtx.lineTo(x - sW / 2, y);
-                    hCtx.closePath();
-
-                    hCtx.fillStyle = (r + c) % 2 === 0 ? '#554a63' : '#5f536e';
-                    hCtx.fill();
-                    hCtx.strokeStyle = '#473d54';
-                    hCtx.lineWidth = 2 * boardScale;
-                    hCtx.lineJoin = 'round';
-                    hCtx.stroke();
+                    drawGridTile(hCtx, r, c, x, y, sW, sH, boardScale);
 
                     const level = (record.board && record.board[r]) ? record.board[r][c] : 0;
                     if (level > 0) {
@@ -1210,7 +1353,7 @@
                     const hasDetail = Boolean(record.board && record.stats);
 
                     const card = document.createElement(hasDetail ? 'button' : 'div');
-                    card.className = 'w-full parchment-theme rounded-2xl px-[3cqw] py-[2cqh] border-[#dca773] shadow-lg flex items-center justify-between text-left transition-all shrink-0'
+                    card.className = 'relative w-full parchment-theme rounded-2xl px-[3cqw] py-[2cqh] border-[#dca773] shadow-lg flex items-center justify-between text-left transition-all shrink-0 overflow-hidden'
                         + (hasDetail ? ' hover:brightness-105 active:scale-[0.99] cursor-pointer' : '');
                     card.style.borderWidth = '0.4cqh';
 
@@ -1224,7 +1367,7 @@
                         : `최고 광물: ${escapeHtml(maxMineralName)}`;
 
                     card.innerHTML = `
-                        <div class="flex items-center gap-[2.5cqw] min-w-0 flex-1">
+                        <div class="relative z-10 flex items-center gap-[2.5cqw] min-w-0 flex-1">
                             <div class="${badgeColor} font-black rounded-xl flex items-center justify-center shrink-0 shadow-sm" style="width: 6.5cqh; height: 6.5cqh; font-size: 2.8cqh;">
                                 #${index + 1}
                             </div>
@@ -1233,11 +1376,15 @@
                                 <span class="font-bold text-[#8b5a2b] truncate" style="font-size: 2.1cqh;">${subText}</span>
                             </div>
                         </div>
-                        <div class="flex items-center gap-[1.8cqw] shrink-0 ml-[2cqw]">
+                        <div class="relative z-10 flex items-center gap-[1.8cqw] shrink-0 ml-[2cqw]">
                             <span class="font-black text-[#5a4231] text-right leading-none" style="font-size: 3.5cqh;">${record.score.toLocaleString()}점</span>
                             ${hasDetail ? '<span class="text-[#8b5a2b] font-black" style="font-size: 2.8cqh;">▶</span>' : ''}
                         </div>
                     `;
+
+                    if (uiConfig && isValidPath(uiConfig.rankingSlotBtn)) {
+                        applyBgTexture(card, uiConfig.rankingSlotBtn);
+                    }
 
                     if (hasDetail) {
                         card.onclick = () => openHistoryDetail(record, index + 1, record.name);
@@ -1683,18 +1830,19 @@
             const modal = document.getElementById('rule-modal');
             modal.classList.remove('hidden'); void modal.offsetWidth;
             modal.classList.remove('opacity-0');
-            modal.querySelector('div').classList.remove('scale-95');
+            document.getElementById('rule-content').classList.remove('scale-95');
         }
 
         function hideRuleScreen() {
             const modal = document.getElementById('rule-modal');
             modal.classList.add('opacity-0');
-            modal.querySelector('div').classList.add('scale-95');
+            document.getElementById('rule-content').classList.add('scale-95');
             setTimeout(() => modal.classList.add('hidden'), 300);
         }
 
         function updateRuleScreenUI() {
             const modeBtn = document.getElementById('rule-mode-btn');
+            const modeBtnText = document.getElementById('rule-mode-btn-text');
             const customOpts = document.getElementById('custom-options');
             const desc = document.getElementById('rule-desc');
             const gridSlider = document.getElementById('grid-size-slider');
@@ -1702,13 +1850,21 @@
             const skillCheck = document.getElementById('skill-disable-check');
 
             if (tempRuleMode === 'CLASSIC') {
-                modeBtn.innerText = '모드: 클래식';
-                modeBtn.classList.replace('bg-slate-700', 'bg-[#dca773]');
+                modeBtnText.innerText = '모드: 클래식';
+                setSkillState(modeBtn, 'normal');
+                if (!modeBtn.classList.contains('has-ui-texture')) {
+                    modeBtn.classList.remove('bg-slate-700');
+                    modeBtn.classList.add('bg-[#dca773]');
+                }
                 customOpts.classList.add('hidden');
                 desc.innerText = ruleDescriptions.classic;
             } else {
-                modeBtn.innerText = '모드: 커스텀';
-                modeBtn.classList.replace('bg-[#dca773]', 'bg-slate-700');
+                modeBtnText.innerText = '모드: 커스텀';
+                setSkillState(modeBtn, 'active');
+                if (!modeBtn.classList.contains('has-ui-texture')) {
+                    modeBtn.classList.remove('bg-[#dca773]');
+                    modeBtn.classList.add('bg-slate-700');
+                }
                 customOpts.classList.remove('hidden');
                 desc.innerText = ruleDescriptions.custom;
             }
@@ -1831,7 +1987,18 @@
                         showRuleScreen(i);
                     };
                 }
-                if (uiConfig && isValidPath(uiConfig.saveSlotBtn)) applyBgTexture(btn, uiConfig.saveSlotBtn);
+
+                // 이미 데이터가 있는 슬롯은 삭제 버튼으로 가로 길이가 짧아지므로 별도 텍스처 적용 (미설정 시 기본 슬롯 텍스처 사용)
+                if (dataStr) {
+                    if (uiConfig && isValidPath(uiConfig.saveSlotBtnFilled)) {
+                        applyBgTexture(btn, uiConfig.saveSlotBtnFilled);
+                    } else if (uiConfig && isValidPath(uiConfig.saveSlotBtn)) {
+                        applyBgTexture(btn, uiConfig.saveSlotBtn);
+                    }
+                } else if (uiConfig && isValidPath(uiConfig.saveSlotBtn)) {
+                    applyBgTexture(btn, uiConfig.saveSlotBtn);
+                }
+
                 wrapper.appendChild(btn);
 
                 if (dataStr) {
@@ -2500,8 +2667,7 @@
                 currentOriginY = originY + (targetOriginY - originY) * ease;
             }
 
-            ctx.fillStyle = '#3a3246';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            drawGameBackground(ctx, canvas.width, canvas.height);
 
             if (appState === 'PLAYING' || appState === 'SAVES') {
                 const isSkillActive = isAwaitingTargetSelection || isAwaitingRemoveSelection || isAwaitingSwapSelection;
@@ -2550,16 +2716,7 @@
                 ctx.filter = 'none';
             }
 
-            ctx.beginPath();
-            ctx.moveTo(x, y - sH / 2); ctx.lineTo(x + sW / 2, y);
-            ctx.lineTo(x, y + sH / 2); ctx.lineTo(x - sW / 2, y);
-            ctx.closePath();
-
-            ctx.fillStyle = (r + c) % 2 === 0 ? '#554a63' : '#5f536e';
-            ctx.fill();
-            ctx.strokeStyle = '#473d54';
-            ctx.lineWidth = 2 * currentBoardScale;
-            ctx.lineJoin = 'round'; ctx.stroke();
+            drawGridTile(ctx, r, c, x, y, sW, sH, currentBoardScale);
 
             if (cell.level > 0) {
                 let isItemHighlighted = false;
