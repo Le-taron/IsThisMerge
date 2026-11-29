@@ -12,6 +12,26 @@
 "path": "resources/textures/btn_titles.png",
 "scale": 100
 },
+"titleHistoryBtn": {
+"path": "resources/textures/btn_titles.png",
+"scale": 100
+},
+"titleRankingBtn": {
+"path": "resources/textures/btn_titles.png",
+"scale": 100
+},
+"titleBg": {
+"path": "resources/textures/",
+"scale": 100
+},
+"gameBg": {
+"path": "resources/textures/",
+"scale": 100
+},
+"gameTile": {
+"path": "resources/textures/grid_tile.png",
+"scale": 100
+},
 "saveSlotBtn": {
 "path": "resources/textures/btn_titles.png",
 "scale": 100
@@ -70,15 +90,15 @@
 },
 "exitBtnBg": {
 "path": "resources/textures/memo_seet.png",
-"scale": 100
+"scale": 80
 },
 "skillBtnBgDisabled": {
 "path": "resources/textures/memo_seet_disable.png",
-"scale": 100
+"scale": 80
 },
 "skillBtnBgActive": {
 "path": "resources/textures/memo_sheet_using.png",
-"scale": 100
+"scale": 80
 }
 }
 }
