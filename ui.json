@@ -92,6 +92,46 @@
 "path": "resources/textures/memo_seet.png",
 "scale": 80
 },
+"saveSlotBtnFilled": {
+"path": "resources/textures/",
+"scale": 100
+},
+"rankingSlotBtn": {
+"path": "resources/textures/",
+"scale": 100
+},
+"historySlotBtn": {
+"path": "resources/textures/",
+"scale": 60
+},
+"historyTabBtn": {
+"path": "",
+"scale": 60
+},
+"historyTabBtnActive": {
+"path": "resources/textures/",
+"scale": 80
+},
+"rulePopup": {
+"path": "resources/textures/",
+"scale": 100
+},
+"ruleModeBtn": {
+"path": "resources/textures/",
+"scale": 100
+},
+"ruleModeBtnCustom": {
+"path": "resources/textures/",
+"scale": 60
+},
+"ruleCancelBtn": {
+"path": "",
+"scale": 60
+},
+"ruleStartBtn": {
+"path": "resources/textures/",
+"scale": 80
+},
 "skillBtnBgDisabled": {
 "path": "resources/textures/memo_seet_disable.png",
 "scale": 80
