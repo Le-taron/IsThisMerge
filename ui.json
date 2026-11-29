@@ -5,23 +5,23 @@
 "scale": 100
 },
 "titlePlayBtn": {
-"path": "resources/textures/btn_titles.png",
+"path": "resources/textures/btn_main.png",
 "scale": 100
 },
 "titleHelpBtn": {
-"path": "resources/textures/btn_titles.png",
+"path": "resources/textures/btn_main.png",
 "scale": 100
 },
 "titleHistoryBtn": {
-"path": "resources/textures/btn_titles.png",
+"path": "resources/textures/btn_main.png",
 "scale": 100
 },
 "titleRankingBtn": {
-"path": "resources/textures/btn_titles.png",
+"path": "resources/textures/btn_main.png",
 "scale": 100
 },
 "titleBg": {
-"path": "resources/textures/",
+"path": "resources/textures/bg_diamond.png",
 "scale": 100
 },
 "gameBg": {
@@ -33,7 +33,7 @@
 "scale": 100
 },
 "saveSlotBtn": {
-"path": "resources/textures/btn_titles.png",
+"path": "resources/textures/saveslot_empty.png",
 "scale": 100
 },
 "saveDelBtn": {
@@ -45,7 +45,7 @@
 "scale": 100
 },
 "spawnBtn": {
-"path": "resources/textures/btn_titles.png",
+"path": "resources/textures/summon_btn.png",
 "scale": 100
 },
 "skillBtnBg": {
@@ -93,7 +93,7 @@
 "scale": 80
 },
 "saveSlotBtnFilled": {
-"path": "resources/textures/",
+"path": "resources/textures/saveslot_filled.png",
 "scale": 100
 },
 "rankingSlotBtn": {
