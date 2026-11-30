@@ -5,19 +5,19 @@
 "scale": 100
 },
 "titlePlayBtn": {
-"path": "resources/textures/btn_main.png",
+"path": "resources/textures/btn_title.png",
 "scale": 100
 },
 "titleHelpBtn": {
-"path": "resources/textures/btn_main.png",
+"path": "resources/textures/btn_title.png",
 "scale": 100
 },
 "titleHistoryBtn": {
-"path": "resources/textures/btn_main.png",
+"path": "resources/textures/btn_title.png",
 "scale": 100
 },
 "titleRankingBtn": {
-"path": "resources/textures/btn_main.png",
+"path": "resources/textures/btn_title.png",
 "scale": 100
 },
 "titleBg": {
@@ -33,11 +33,11 @@
 "scale": 100
 },
 "saveSlotBtn": {
-"path": "resources/textures/saveslot_empty.png",
+"path": "resources/textures/slot_empty.png",
 "scale": 100
 },
 "saveDelBtn": {
-"path": "",
+"path": "resources/textures/memo_seet.png",
 "scale": 100
 },
 "dictBtn": {
@@ -45,7 +45,7 @@
 "scale": 100
 },
 "spawnBtn": {
-"path": "resources/textures/summon_btn.png",
+"path": "resources/textures/btn_summon.png",
 "scale": 100
 },
 "skillBtnBg": {
@@ -57,28 +57,28 @@
 "scale": 100
 },
 "exitPopup": {
-"path": "",
+"path": "resources/textures/popup.png",
 "scale": 100
 },
 "exitConfirmBtn": {
-"path": "",
+"path": "resources/textures/btn_agree.png",
 "scale": 100
 },
 "exitCancelBtn": {
-"path": "",
+"path": "resources/textures/btn_cancel.png",
 "scale": 100
 },
 "skillPinIcon": {
 "path": "resources/textures/skill_select.png",
-"scale": 100
+"scale": 80
 },
 "skillHammerIcon": {
 "path": "resources/textures/skill_mining.png",
-"scale": 100
+"scale": 80
 },
 "skillSwapIcon": {
 "path": "resources/textures/skill_swap.png",
-"scale": 100
+"scale": 80
 },
 "exitBtnIcon": {
 "path": "resources/textures/icon_escape.png",
@@ -90,30 +90,30 @@
 },
 "exitBtnBg": {
 "path": "resources/textures/memo_seet.png",
-"scale": 80
+"scale": 100
 },
 "saveSlotBtnFilled": {
-"path": "resources/textures/saveslot_filled.png",
+"path": "resources/textures/slot_filled.png",
 "scale": 100
 },
 "rankingSlotBtn": {
-"path": "resources/textures/",
+"path": "resources/textures/ranking_slot.png",
 "scale": 100
 },
 "historySlotBtn": {
-"path": "resources/textures/",
+"path": "resources/textures/ranking_slot.png",
 "scale": 60
 },
 "historyTabBtn": {
 "path": "",
-"scale": 60
+"scale": 100
 },
 "historyTabBtnActive": {
 "path": "resources/textures/",
-"scale": 80
+"scale": 100
 },
 "rulePopup": {
-"path": "resources/textures/",
+"path": "resources/textures/dictionary_open.png",
 "scale": 100
 },
 "ruleModeBtn": {
@@ -122,23 +122,23 @@
 },
 "ruleModeBtnCustom": {
 "path": "resources/textures/",
-"scale": 60
+"scale": 100
 },
 "ruleCancelBtn": {
 "path": "",
-"scale": 60
+"scale": 100
 },
 "ruleStartBtn": {
 "path": "resources/textures/",
-"scale": 80
+"scale": 100
 },
 "skillBtnBgDisabled": {
 "path": "resources/textures/memo_seet_disable.png",
-"scale": 80
+"scale": 100
 },
 "skillBtnBgActive": {
 "path": "resources/textures/memo_sheet_using.png",
-"scale": 80
+"scale": 100
 }
 }
 }
