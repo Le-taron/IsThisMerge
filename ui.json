@@ -61,7 +61,7 @@
 "scale": 100
 },
 "exitConfirmBtn": {
-"path": "resources/textures/btn_agree.png",
+"path": "resources/textures/btn_ok.png",
 "scale": 100
 },
 "exitCancelBtn": {
@@ -109,7 +109,7 @@
 "scale": 100
 },
 "historyTabBtnActive": {
-"path": "resources/textures/",
+"path": "resources/textures/toggled_btn.png",
 "scale": 100
 },
 "rulePopup": {
@@ -117,11 +117,11 @@
 "scale": 100
 },
 "ruleModeBtn": {
-"path": "resources/textures/",
+"path": "resources/textures/btn_mode_classic.png",
 "scale": 100
 },
 "ruleModeBtnCustom": {
-"path": "resources/textures/",
+"path": "resources/textures/btn_mode_custom.png",
 "scale": 100
 },
 "ruleCancelBtn": {
@@ -129,11 +129,11 @@
 "scale": 100
 },
 "ruleStartBtn": {
-"path": "resources/textures/",
+"path": "resources/textures/btn_rule_start.png",
 "scale": 100
 },
 "gameOverStatsBox": {
-"path": "",
+"path": "resources/textures/result_box.png",
 "scale": 100
 },
 "gameOverTitleBtn": {
