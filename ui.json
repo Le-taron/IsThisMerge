@@ -106,7 +106,7 @@
 },
 "historySlotBtn": {
 "path": "resources/textures/ranking_slot.png",
-"scale": 60
+"scale": 100
 },
 "historyTabBtn": {
 "path": "resources/textures/toggled_btn.png",
