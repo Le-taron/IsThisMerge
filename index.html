@@ -55,7 +55,14 @@
             border-color: transparent !important;
             border-width: 0px !important;
             border-radius: 0px !important;
+            box-shadow: none !important;
             overflow: visible !important;
+        }
+
+        /* Tailwind 기본 img max-width: 100% 제한 해제 (scale 100% 초과 적용 가능) */
+        .bg-texture-img {
+            max-width: none !important;
+            max-height: none !important;
         }
 
         /* 반응형 UI 크기 조절용 클래스 (6x6 타일 크기 고정 적용) */
@@ -179,6 +186,11 @@
             flex: 0 0 10cqh !important;
             box-sizing: border-box !important;
         }
+
+        /* 기록·랭킹 항목 버튼 텍스처가 8:1 규격에 맞춰 축소되지 않고 가득 차도록 적용 */
+        .record-item-card > .bg-texture-img {
+            object-fit: fill !important;
+        }
     </style>
 </head>
 <body>
@@ -270,27 +282,6 @@
 
             <!-- 랭킹 리스트 영역 -->
             <div id="ranking-list-container" class="w-full flex-1 min-h-0 overflow-y-auto custom-scrollbar flex flex-col items-center gap-[1.6cqh] py-[0.5cqh]">
-                <!-- JS에서 동적 생성 -->
-            </div>
-
-            <button id="btn-history-back" class="mt-[3cqh] text-white/70 font-bold hover:text-white transition-colors shrink-0" style="font-size: 3.8cqh;">
-                돌아가기
-            </button>
-        </div>
-
-        <!-- 온라인 랭킹 화면 -->
-        <div id="ranking-screen" class="hidden absolute inset-0 bg-[#1a1525] z-50 flex flex-col items-center py-[4cqh] px-[4cqw] pointer-events-auto opacity-0 transition-opacity duration-300">
-            <h2 class="font-black text-white drop-shadow-lg mb-[2.5cqh] shrink-0" style="font-size: 6.5cqh; -webkit-text-stroke: 0.02em black;">랭킹</h2>
-            
-            <div class="w-[80cqh] flex items-center justify-between text-slate-400 font-bold mb-[1.5cqh] shrink-0" style="font-size: 2.2cqh;">
-                <span>클래식 모드 · 상위 50명</span>
-                <button id="btn-ranking-refresh" class="text-white/80 hover:text-white active:scale-95 transition-all px-[1.5cqw] py-[0.5cqh] rounded-lg bg-slate-800/80 border border-slate-600">
-                    새로고침
-                </button>
-            </div>
-
-            <!-- 랭킹 리스트 영역 -->
-            <div id="ranking-list-container" class="w-[84cqh] flex-1 min-h-0 overflow-y-auto custom-scrollbar flex flex-col items-center gap-[1.6cqh]">
                 <!-- JS에서 동적 생성 -->
             </div>
 
