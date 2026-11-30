@@ -105,11 +105,11 @@
 "scale": 60
 },
 "historyTabBtn": {
-"path": "resources/textures/btn_entry.png",
+"path": "resources/textures/toggled_btn.png",
 "scale": 100
 },
 "historyTabBtnActive": {
-"path": "resources/textures/toggled_btn.png",
+"path": "resources/textures/btn_entry.png",
 "scale": 100
 },
 "rulePopup": {
