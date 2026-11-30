@@ -109,10 +109,12 @@
         }
         
         .dynamic-spawn-btn {
-            height: calc(var(--ui-tile-w, 60px) * 0.6);
-            padding: 0 calc(var(--ui-tile-w, 60px) * 0.3);
+            height: calc(var(--ui-tile-w, 60px) * 0.54);
+            width: calc(var(--ui-tile-w, 60px) * 0.54 * 5 / 3);
+            aspect-ratio: 5 / 3;
+            padding: 0;
             font-size: calc(var(--ui-tile-w, 60px) * 0.25);
-            border-radius: calc(var(--ui-tile-w, 60px) * 0.3);
+            border-radius: calc(var(--ui-tile-w, 60px) * 0.27);
             border-width: calc(var(--btn-border, 2px) * 0.8); 
             display: flex;
             align-items: center;
@@ -179,17 +181,17 @@
                 <img id="title-logo-img" class="hidden absolute object-contain" style="image-rendering: pixelated; max-width: 100%; max-height: 100%;">
             </div>
             
-            <div class="relative z-10 flex flex-col gap-[2.2cqh] w-[60cqw] max-w-[400px]">
-                <button id="btn-title-play" class="parchment-theme font-black rounded-[3cqh] shadow-xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center border-[#dca773] relative overflow-hidden" style="height: 10cqh; font-size: 4cqh; border-width: 0.6cqh;">
+            <div class="relative z-10 flex flex-col items-center gap-[2.2cqh]">
+                <button id="btn-title-play" class="parchment-theme font-black rounded-[3cqh] shadow-xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center border-[#dca773] relative overflow-hidden shrink-0" style="height: 10cqh; width: 60cqh; aspect-ratio: 6 / 1; font-size: 4cqh; border-width: 0.6cqh;">
                     <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">플레이</span>
                 </button>
-                <button id="btn-title-history" class="parchment-theme font-black rounded-[3cqh] shadow-xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center border-[#dca773] relative overflow-hidden" style="height: 10cqh; font-size: 4cqh; border-width: 0.6cqh;">
+                <button id="btn-title-history" class="parchment-theme font-black rounded-[3cqh] shadow-xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center border-[#dca773] relative overflow-hidden shrink-0" style="height: 10cqh; width: 60cqh; aspect-ratio: 6 / 1; font-size: 4cqh; border-width: 0.6cqh;">
                     <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">플레이 기록</span>
                 </button>
-                <button id="btn-title-ranking" class="parchment-theme font-black rounded-[3cqh] shadow-xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center border-[#dca773] relative overflow-hidden" style="height: 10cqh; font-size: 4cqh; border-width: 0.6cqh;">
+                <button id="btn-title-ranking" class="parchment-theme font-black rounded-[3cqh] shadow-xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center border-[#dca773] relative overflow-hidden shrink-0" style="height: 10cqh; width: 60cqh; aspect-ratio: 6 / 1; font-size: 4cqh; border-width: 0.6cqh;">
                     <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">랭킹</span>
                 </button>
-                <button id="btn-title-help" class="parchment-theme font-black rounded-[3cqh] shadow-xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center border-[#dca773] relative overflow-hidden" style="height: 10cqh; font-size: 4cqh; border-width: 0.6cqh;">
+                <button id="btn-title-help" class="parchment-theme font-black rounded-[3cqh] shadow-xl hover:scale-105 active:scale-95 transition-transform flex items-center justify-center border-[#dca773] relative overflow-hidden shrink-0" style="height: 10cqh; width: 60cqh; aspect-ratio: 6 / 1; font-size: 4cqh; border-width: 0.6cqh;">
                     <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">게임 방법</span>
                 </button>
             </div>
@@ -199,7 +201,7 @@
         <div id="save-screen" class="hidden absolute inset-0 bg-[#1a1525] z-50 flex flex-col items-center justify-center pointer-events-auto transition-opacity duration-300">
             <h2 class="font-black text-white drop-shadow-lg mb-[6cqh]" style="font-size: 8cqh; -webkit-text-stroke: 0.02em black;">저장 데이터</h2>
             
-            <div id="save-slots-container" class="flex flex-col gap-[3cqh] w-[80cqw] max-w-[500px]">
+            <div id="save-slots-container" class="flex flex-col items-center gap-[3cqh]">
                 <!-- JS에서 동적 생성 -->
             </div>
 
@@ -212,22 +214,22 @@
         <div id="history-screen" class="hidden absolute inset-0 bg-[#1a1525] z-50 flex flex-col items-center py-[4cqh] px-[4cqw] pointer-events-auto opacity-0 transition-opacity duration-300">
             <h2 class="font-black text-white drop-shadow-lg mb-[2.5cqh] shrink-0" style="font-size: 6.5cqh; -webkit-text-stroke: 0.02em black;">플레이 기록</h2>
             
-            <!-- 상단 부문 구분 탭 -->
-            <div class="flex gap-[2cqw] w-[85cqw] max-w-[720px] mb-[1.5cqh] shrink-0">
-                <button id="tab-history-classic" class="relative flex-1 parchment-theme font-black py-[1.6cqh] rounded-2xl border-[#dca773] shadow-md transition-all active:scale-95 overflow-hidden" style="font-size: 3.2cqh; border-width: 0.4cqh;">
+            <!-- 상단 부문 구분 탭 (4:1 비율 고정) -->
+            <div class="flex justify-center gap-[2cqh] w-[80cqh] mb-[1.5cqh] shrink-0">
+                <button id="tab-history-classic" class="relative flex-1 parchment-theme font-black rounded-2xl border-[#dca773] shadow-md transition-all active:scale-95 overflow-hidden flex items-center justify-center" style="width: 39cqh; height: calc(39cqh / 4); aspect-ratio: 4 / 1; font-size: 3.2cqh; border-width: 0.4cqh;">
                     <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">클래식 부문</span>
                 </button>
-                <button id="tab-history-custom" class="relative flex-1 bg-slate-800/80 text-white/70 font-black py-[1.6cqh] rounded-2xl border-slate-600 shadow-md transition-all active:scale-95 overflow-hidden" style="font-size: 3.2cqh; border-width: 0.4cqh;">
+                <button id="tab-history-custom" class="relative flex-1 bg-slate-800/80 text-white/70 font-black rounded-2xl border-slate-600 shadow-md transition-all active:scale-95 overflow-hidden flex items-center justify-center" style="width: 39cqh; height: calc(39cqh / 4); aspect-ratio: 4 / 1; font-size: 3.2cqh; border-width: 0.4cqh;">
                     <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">커스텀 부문</span>
                 </button>
             </div>
             
-            <div id="history-sort-info" class="w-[85cqw] max-w-[720px] text-right text-slate-400 font-bold mb-[1.5cqh] shrink-0" style="font-size: 2.2cqh;">
+            <div id="history-sort-info" class="w-[80cqh] text-right text-slate-400 font-bold mb-[1.5cqh] shrink-0" style="font-size: 2.2cqh;">
                 최고 점수 순 · 최대 20개 저장
             </div>
 
             <!-- 기록 리스트 영역 -->
-            <div id="history-list-container" class="w-[85cqw] max-w-[720px] flex-1 min-h-0 overflow-y-auto custom-scrollbar flex flex-col gap-[1.8cqh] pr-[1cqw]">
+            <div id="history-list-container" class="w-[84cqh] flex-1 min-h-0 overflow-y-auto custom-scrollbar flex flex-col items-center gap-[1.6cqh]">
                 <!-- JS에서 동적 생성 -->
             </div>
 
@@ -240,7 +242,7 @@
         <div id="ranking-screen" class="hidden absolute inset-0 bg-[#1a1525] z-50 flex flex-col items-center py-[4cqh] px-[4cqw] pointer-events-auto opacity-0 transition-opacity duration-300">
             <h2 class="font-black text-white drop-shadow-lg mb-[2.5cqh] shrink-0" style="font-size: 6.5cqh; -webkit-text-stroke: 0.02em black;">랭킹</h2>
             
-            <div class="w-[85cqw] max-w-[720px] flex items-center justify-between text-slate-400 font-bold mb-[1.5cqh] shrink-0" style="font-size: 2.2cqh;">
+            <div class="w-[80cqh] flex items-center justify-between text-slate-400 font-bold mb-[1.5cqh] shrink-0" style="font-size: 2.2cqh;">
                 <span>클래식 모드 · 상위 50명</span>
                 <button id="btn-ranking-refresh" class="text-white/80 hover:text-white active:scale-95 transition-all px-[1.5cqw] py-[0.5cqh] rounded-lg bg-slate-800/80 border border-slate-600">
                     새로고침
@@ -248,7 +250,7 @@
             </div>
 
             <!-- 랭킹 리스트 영역 -->
-            <div id="ranking-list-container" class="w-[85cqw] max-w-[720px] flex-1 min-h-0 overflow-y-auto custom-scrollbar flex flex-col gap-[1.8cqh] pr-[1cqw]">
+            <div id="ranking-list-container" class="w-[84cqh] flex-1 min-h-0 overflow-y-auto custom-scrollbar flex flex-col items-center gap-[1.6cqh]">
                 <!-- JS에서 동적 생성 -->
             </div>
 
@@ -297,13 +299,14 @@
 
         <!-- 룰 설정 모달 (새 게임 전용) -->
         <div id="rule-modal" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-[60] flex items-center justify-center pointer-events-auto opacity-0 transition-opacity duration-300">
-            <div id="rule-content" class="parchment-theme w-[80%] max-w-3xl aspect-[5/3] rounded-3xl shadow-2xl relative flex flex-col p-[4cqh] border-[#8b5a2b] transform scale-95 transition-transform duration-300" style="border-width: var(--popup-border, 6px);">
+            <div id="rule-content" class="parchment-theme rounded-3xl shadow-2xl relative flex flex-col p-[4cqh] border-[#8b5a2b] transform scale-95 transition-transform duration-300" style="height: 80cqh; width: calc(80cqh * 5 / 3); aspect-ratio: 5 / 3; border-width: var(--popup-border, 6px);">
                 <h2 class="relative z-10 text-[#5a4231] font-black text-center mb-[2cqh]" style="font-size: 5cqh; -webkit-text-stroke: 0.02em transparent;">새 게임 설정</h2>
                 
                 <div class="relative z-10 flex-1 flex gap-[4cqw] min-h-0">
                     <!-- Left: Options -->
                     <div class="flex-1 flex flex-col gap-[2cqh] border-r-2 border-[#dca773]/50 pr-[4cqw] overflow-y-auto">
-                        <button id="rule-mode-btn" class="relative w-full bg-[#dca773] text-white font-black py-[1.5cqh] rounded-xl shadow-md active:scale-95 transition-all overflow-hidden" style="font-size: 3cqh; -webkit-text-stroke: 0.02em transparent;">
+                        <!-- 모드 설정 버튼 (6:1 비율 고정) -->
+                        <button id="rule-mode-btn" class="relative w-full bg-[#dca773] text-white font-black rounded-xl shadow-md active:scale-95 transition-all overflow-hidden flex items-center justify-center shrink-0" style="aspect-ratio: 6 / 1; font-size: 3cqh; -webkit-text-stroke: 0.02em transparent;">
                             <span id="rule-mode-btn-text" class="relative z-10">모드: 클래식</span>
                         </button>
                         
@@ -331,12 +334,12 @@
                     </div>
                 </div>
                 
-                <!-- Bottom: Start / Cancel -->
-                <div class="relative z-10 flex justify-center gap-[4cqw] mt-[3cqh] shrink-0">
-                    <button id="btn-rule-cancel" class="relative bg-slate-300 text-slate-800 rounded-xl font-black py-[1.5cqh] px-[5cqw] active:scale-95 transition-transform overflow-hidden" style="font-size: 3cqh; -webkit-text-stroke: 0.02em transparent;">
+                <!-- Bottom: Start (5:1) / Cancel (3:1) -->
+                <div class="relative z-10 flex justify-center items-center gap-[4cqw] mt-[3cqh] shrink-0">
+                    <button id="btn-rule-cancel" class="relative bg-slate-300 text-slate-800 rounded-xl font-black active:scale-95 transition-transform overflow-hidden flex items-center justify-center shrink-0" style="height: 8cqh; width: 24cqh; aspect-ratio: 3 / 1; font-size: 3cqh; -webkit-text-stroke: 0.02em transparent;">
                         <span class="relative z-10">취소</span>
                     </button>
-                    <button id="btn-rule-start" class="relative bg-[#dca773] text-white rounded-xl font-black py-[1.5cqh] px-[8cqw] active:scale-95 transition-transform shadow-md overflow-hidden" style="font-size: 3cqh; -webkit-text-stroke: 0.02em transparent;">
+                    <button id="btn-rule-start" class="relative bg-[#dca773] text-white rounded-xl font-black active:scale-95 transition-transform shadow-md overflow-hidden flex items-center justify-center shrink-0" style="height: 8cqh; width: 40cqh; aspect-ratio: 5 / 1; font-size: 3cqh; -webkit-text-stroke: 0.02em transparent;">
                         <span class="relative z-10">시작하기</span>
                     </button>
                 </div>
@@ -404,69 +407,100 @@
                 <h2 class="font-black text-white drop-shadow-2xl leading-none" style="font-size: 10cqh; -webkit-text-stroke: 0.02em black;">GAME OVER</h2>
             </div>
             
-            <div class="absolute right-0 top-0 h-full w-[40cqw] flex flex-col pr-[2cqw] pb-[6cqh] pointer-events-auto">
-                <div id="go-stats" class="bg-slate-800/80 rounded-[3cqh] border-slate-600 p-[2cqh] overflow-y-auto custom-scrollbar opacity-0 transition-opacity duration-500 mt-[15cqh]" style="height: 35cqh; flex-shrink: 0; border-width: var(--stats-border, 2px);">
-                    <div id="stats-container" class="w-full flex flex-col gap-[2cqh]"></div>
+            <div class="absolute right-0 top-0 h-full w-[40cqw] flex flex-col pr-[2cqw] pointer-events-none">
+                <!-- 통계 박스 (가로 길이 38cqw 기준 4:3 비율 고정) -->
+                <div id="go-stats" class="relative bg-slate-800/80 rounded-[3cqh] border-slate-600 p-[2cqh] opacity-0 transition-opacity duration-500 mt-[15cqh] pointer-events-auto" style="width: 100%; height: calc(38cqw * 3 / 4); aspect-ratio: 4 / 3; flex-shrink: 0; border-width: var(--stats-border, 2px);">
+                    <div class="w-full h-full overflow-y-auto custom-scrollbar relative z-10">
+                        <div id="stats-container" class="w-full flex flex-col gap-[2cqh]"></div>
+                    </div>
                 </div>
                 <div id="go-score" class="opacity-0 transition-opacity duration-500 mt-[2cqh] flex flex-col items-center justify-center shrink-0">
                     <span class="text-slate-400 font-bold mb-[0.5cqh]" style="font-size: 3cqh; -webkit-text-stroke: 0.02em rgba(0,0,0,0.5);">최종 점수</span>
                     <span id="final-score" class="leading-none font-black text-yellow-400 drop-shadow-md" style="font-size: 8cqh; -webkit-text-stroke: 0.02em black;">0</span>
                 </div>
-                
-                <div id="go-actions" class="mt-auto w-full flex items-center justify-center gap-[1.5cqw] opacity-0 transition-opacity duration-500 shrink-0">
-                    <button id="btn-register-ranking" class="hidden flex-1 bg-[#dca773] text-white font-black rounded-[3cqh] shadow-2xl hover:brightness-105 active:scale-90 flex items-center justify-center pointer-events-auto relative overflow-hidden transition-all" style="height: 10cqh; font-size: 3.2cqh;">
-                        <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">랭킹 등록</span>
-                    </button>
-                    <button id="restart-btn" class="flex-1 bg-white text-slate-900 font-black rounded-[3cqh] shadow-2xl hover:bg-slate-100 active:scale-90 flex items-center justify-center pointer-events-auto max-w-[250px] relative overflow-hidden transition-all" style="height: 10cqh; font-size: 3.2cqh;">
-                        <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">타이틀로</span>
-                    </button>
-                </div>
+            </div>
+
+            <!-- 하단 좌우 액션 버튼 (세로 10% · 4:1 비율) -->
+            <div id="go-actions" class="absolute bottom-[6cqh] left-0 w-full flex items-center justify-around opacity-0 transition-opacity duration-500 pointer-events-none z-10">
+                <button id="btn-register-ranking" class="hidden shrink-0 bg-[#dca773] text-white font-black rounded-[2.5cqh] shadow-2xl hover:brightness-105 active:scale-90 flex items-center justify-center pointer-events-auto relative overflow-hidden transition-all" style="height: 10cqh; width: 40cqh; aspect-ratio: 4 / 1; font-size: 3.6cqh;">
+                    <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">랭킹 등록</span>
+                </button>
+                <button id="restart-btn" class="shrink-0 bg-white text-slate-900 font-black rounded-[2.5cqh] shadow-2xl hover:bg-slate-100 active:scale-90 flex items-center justify-center pointer-events-auto relative overflow-hidden transition-all" style="height: 10cqh; width: 40cqh; aspect-ratio: 4 / 1; font-size: 3.6cqh;">
+                    <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">타이틀로</span>
+                </button>
             </div>
         </div>
 
-        <!-- 랭킹 등록 모달 (닉네임 입력) -->
+        <!-- 랭킹 등록 모달 (닉네임 입력 · 5:3 비율 / 세로 50% / 나가기 팝업 텍스처 공유) -->
         <div id="ranking-register-modal" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-[75] flex items-center justify-center pointer-events-auto opacity-0 transition-opacity duration-300">
-            <div id="ranking-register-content" class="parchment-theme p-[4cqh] rounded-3xl flex flex-col items-center shadow-2xl border-[#dca773] transform scale-95 transition-transform duration-300 w-[76cqw] max-w-[440px] relative" style="border-width: 0.6cqh;">
-                <h3 class="font-black text-[#5a4231] mb-[1cqh]" style="font-size: 4.5cqh; -webkit-text-stroke: 0.02em transparent;">랭킹 등록</h3>
-                <p id="ranking-register-score-text" class="font-bold text-[#8b5a2b] mb-[2.5cqh]" style="font-size: 2.8cqh;">최종 점수: 0점</p>
+            <div id="ranking-register-content" class="parchment-theme px-[3cqh] py-[3.5cqh] rounded-3xl flex flex-col items-center justify-between shadow-2xl border-[#dca773] transform scale-95 transition-transform duration-300 relative" style="height: 50cqh; width: calc(50cqh * 5 / 3); aspect-ratio: 5 / 3; border-width: 0.6cqh;">
+                <div class="relative z-10 flex flex-col items-center w-full">
+                    <h3 class="font-black text-[#5a4231] leading-none" style="font-size: 4.2cqh; -webkit-text-stroke: 0.02em transparent;">랭킹 등록</h3>
+                    <p id="ranking-register-score-text" class="font-bold text-[#8b5a2b] mt-[1cqh] leading-none" style="font-size: 2.6cqh;">최종 점수: 0점</p>
+                </div>
 
-                <form id="ranking-register-form" class="w-full flex flex-col items-center">
-                    <input
-                        id="ranking-nickname-input"
-                        type="text"
-                        inputmode="text"
-                        enterkeyhint="done"
-                        maxlength="12"
-                        autocomplete="nickname"
-                        placeholder="닉네임 입력 (1~12자)"
-                        class="allow-input w-full bg-white text-[#5a4231] font-bold rounded-xl border-2 border-[#dca773] px-[2.5cqw] py-[1.6cqh] text-center focus:outline-none focus:border-[#8b5a2b] shadow-inner"
-                        style="font-size: 3cqh;"
-                    />
-                    <p id="ranking-register-msg" class="min-h-[3cqh] mt-[1.2cqh] mb-[1.5cqh] font-bold text-center text-red-600 break-keep" style="font-size: 2.2cqh;"></p>
+                <form id="ranking-register-form" class="relative z-10 w-full flex-1 flex flex-col items-center justify-between mt-[1.8cqh]">
+                    <div class="w-full flex flex-col items-center">
+                        <input
+                            id="ranking-nickname-input"
+                            type="text"
+                            inputmode="text"
+                            enterkeyhint="done"
+                            maxlength="12"
+                            autocomplete="nickname"
+                            placeholder="닉네임 입력 (1~12자)"
+                            class="allow-input w-[80%] bg-white text-[#5a4231] font-bold rounded-xl border-2 border-[#dca773] px-[2cqh] py-[1.2cqh] text-center focus:outline-none focus:border-[#8b5a2b] shadow-inner"
+                            style="font-size: 2.8cqh;"
+                        />
+                        <p id="ranking-register-msg" class="min-h-[2.8cqh] mt-[1cqh] font-bold text-center text-red-600 break-keep leading-tight" style="font-size: 2.2cqh;"></p>
+                    </div>
 
-                    <div class="flex w-full gap-[3cqw]">
-                        <button type="button" id="btn-ranking-cancel" class="flex-1 bg-slate-300 text-slate-800 rounded-xl font-black py-[1.8cqh] active:scale-95 transition-transform" style="font-size: 3.2cqh;">
-                            취소
+                    <div class="flex items-center justify-center gap-[4cqh] w-full shrink-0">
+                        <button type="button" id="btn-ranking-cancel" class="relative bg-slate-300 text-slate-800 rounded-xl font-black active:scale-95 transition-transform overflow-hidden flex items-center justify-center shrink-0" style="width: calc(50cqh * 5 / 3 * 0.4); height: calc(50cqh * 5 / 3 * 0.4 / 3); aspect-ratio: 3 / 1; font-size: 3.2cqh;">
+                            <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">취소</span>
                         </button>
-                        <button type="submit" id="btn-ranking-submit" class="flex-1 bg-[#dca773] text-white rounded-xl font-black py-[1.8cqh] active:scale-95 transition-transform shadow-md" style="font-size: 3.2cqh;">
-                            등록
+                        <button type="submit" id="btn-ranking-submit" class="relative bg-[#dca773] text-white rounded-xl font-black active:scale-95 transition-transform shadow-md overflow-hidden flex items-center justify-center shrink-0" style="width: calc(50cqh * 5 / 3 * 0.4); height: calc(50cqh * 5 / 3 * 0.4 / 3); aspect-ratio: 3 / 1; font-size: 3.2cqh;">
+                            <span id="btn-ranking-submit-text" class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">등록</span>
                         </button>
                     </div>
                 </form>
             </div>
         </div>
 
-        <!-- 나가기 모달 -->
-        <div id="exit-modal" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-[60] flex items-center justify-center pointer-events-auto opacity-0 transition-opacity duration-300">
-            <div class="parchment-theme p-[4cqh] rounded-3xl flex flex-col items-center shadow-2xl border-[#dca773] transform scale-95 transition-transform duration-300 w-[70cqw] max-w-[400px] relative" style="border-width: 0.6cqh;" id="exit-content">
-                <p class="font-black text-center mb-[4cqh] break-keep leading-snug relative z-10" style="font-size: 4cqh; color: #5a4231; -webkit-text-stroke: 0.02em transparent;">
-                    타이틀로 돌아가시겠습니까?<br><span class="text-[3cqh] font-bold opacity-80">(진행 상황은 자동 저장됩니다)</span>
-                </p>
-                <div class="flex w-full gap-[3cqw] relative z-10">
-                    <button id="btn-exit-no" class="flex-1 bg-slate-300 text-slate-800 rounded-xl font-black py-[2cqh] active:scale-95 transition-transform text-[3.5cqh] relative overflow-hidden">
+        <!-- 저장 데이터 삭제 확인 모달 (5:3 비율 / 세로 50% / 나가기 팝업 텍스처 공유) -->
+        <div id="delete-save-modal" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-[60] flex items-center justify-center pointer-events-auto opacity-0 transition-opacity duration-300">
+            <div id="delete-save-content" class="parchment-theme px-[3cqh] py-[3.8cqh] rounded-3xl flex flex-col items-center justify-between shadow-2xl border-[#dca773] transform scale-95 transition-transform duration-300 relative" style="height: 50cqh; width: calc(50cqh * 5 / 3); aspect-ratio: 5 / 3; border-width: 0.6cqh;">
+                <div class="flex-1 flex flex-col items-center justify-center relative z-10 px-[1.5cqh]">
+                    <p id="delete-save-message" class="font-black text-center break-keep leading-snug" style="font-size: 3.8cqh; color: #5a4231; -webkit-text-stroke: 0.02em transparent;">
+                        슬롯 1의 진행 상황을<br>삭제하시겠습니까?
+                    </p>
+                    <span class="font-bold opacity-80 mt-[1.2cqh]" style="font-size: 2.5cqh; color: #5a4231;">(삭제된 데이터는 복구할 수 없습니다)</span>
+                </div>
+                <div class="flex items-center justify-center gap-[4cqh] w-full relative z-10 shrink-0">
+                    <button id="btn-delete-no" class="relative bg-slate-300 text-slate-800 rounded-xl font-black active:scale-95 transition-transform overflow-hidden flex items-center justify-center shrink-0" style="width: calc(50cqh * 5 / 3 * 0.4); height: calc(50cqh * 5 / 3 * 0.4 / 3); aspect-ratio: 3 / 1; font-size: 3.2cqh;">
                         <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">취소</span>
                     </button>
-                    <button id="btn-exit-yes" class="flex-1 bg-[#dca773] text-white rounded-xl font-black py-[2cqh] active:scale-95 transition-transform text-[3.5cqh] shadow-md relative overflow-hidden">
+                    <button id="btn-delete-yes" class="relative bg-[#dca773] text-white rounded-xl font-black active:scale-95 transition-transform shadow-md overflow-hidden flex items-center justify-center shrink-0" style="width: calc(50cqh * 5 / 3 * 0.4); height: calc(50cqh * 5 / 3 * 0.4 / 3); aspect-ratio: 3 / 1; font-size: 3.2cqh;">
+                        <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">삭제</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 나가기 모달 (5:3 비율 / 세로 50%) -->
+        <div id="exit-modal" class="hidden absolute inset-0 bg-slate-900/80 backdrop-blur-sm z-[60] flex items-center justify-center pointer-events-auto opacity-0 transition-opacity duration-300">
+            <div class="parchment-theme px-[3cqh] py-[3.8cqh] rounded-3xl flex flex-col items-center justify-between shadow-2xl border-[#dca773] transform scale-95 transition-transform duration-300 relative" style="height: 50cqh; width: calc(50cqh * 5 / 3); aspect-ratio: 5 / 3; border-width: 0.6cqh;" id="exit-content">
+                <div class="flex-1 flex flex-col items-center justify-center relative z-10 px-[1.5cqh]">
+                    <p class="font-black text-center break-keep leading-snug" style="font-size: 3.8cqh; color: #5a4231; -webkit-text-stroke: 0.02em transparent;">
+                        타이틀로 돌아가시겠습니까?
+                    </p>
+                    <span class="font-bold opacity-80 mt-[1.2cqh]" style="font-size: 2.5cqh; color: #5a4231;">(진행 상황은 자동 저장됩니다)</span>
+                </div>
+                <div class="flex items-center justify-center gap-[4cqh] w-full relative z-10 shrink-0">
+                    <button id="btn-exit-no" class="relative bg-slate-300 text-slate-800 rounded-xl font-black active:scale-95 transition-transform overflow-hidden flex items-center justify-center shrink-0" style="width: calc(50cqh * 5 / 3 * 0.4); height: calc(50cqh * 5 / 3 * 0.4 / 3); aspect-ratio: 3 / 1; font-size: 3.2cqh;">
+                        <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">취소</span>
+                    </button>
+                    <button id="btn-exit-yes" class="relative bg-[#dca773] text-white rounded-xl font-black active:scale-95 transition-transform shadow-md overflow-hidden flex items-center justify-center shrink-0" style="width: calc(50cqh * 5 / 3 * 0.4); height: calc(50cqh * 5 / 3 * 0.4 / 3); aspect-ratio: 3 / 1; font-size: 3.2cqh;">
                         <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">나가기</span>
                     </button>
                 </div>
@@ -475,7 +509,7 @@
 
         <!-- 도감 오버레이 -->
         <div id="dictionary-modal" class="hidden absolute inset-0 bg-slate-900/70 backdrop-blur-sm z-[60] flex items-center justify-center flex-col pointer-events-auto opacity-0 transition-opacity duration-300">
-            <div id="dictionary-content" class="parchment-theme w-[80%] max-w-2xl aspect-[5/3] rounded-2xl sm:rounded-3xl shadow-2xl relative flex transform scale-95 transition-transform duration-300 border-[#8b5a2b]" style="border-width: var(--popup-border, 6px);">
+            <div id="dictionary-content" class="parchment-theme rounded-2xl sm:rounded-3xl shadow-2xl relative flex transform scale-95 transition-transform duration-300 border-[#8b5a2b]" style="height: 80cqh; width: calc(80cqh * 5 / 3); aspect-ratio: 5 / 3; border-width: var(--popup-border, 6px);">
                 <div id="dict-prev-area" class="absolute left-0 top-0 bottom-0 w-[5%] z-10 flex items-center justify-center cursor-pointer hover:bg-black/5 transition-colors"><span class="text-[#dca773] font-black drop-shadow-md" style="font-size: clamp(12px, 3vh, 24px); -webkit-text-stroke: 0.02em rgba(0,0,0,0.2);">◀</span></div>
                 <div id="dict-next-area" class="absolute right-0 top-0 bottom-0 w-[5%] z-10 flex items-center justify-center cursor-pointer hover:bg-black/5 transition-colors"><span class="text-[#dca773] font-black drop-shadow-md" style="font-size: clamp(12px, 3vh, 24px); -webkit-text-stroke: 0.02em rgba(0,0,0,0.2);">▶</span></div>
                 <div id="dict-page-wrapper" class="flex w-full h-full relative mx-[5%] pointer-events-none z-10">
@@ -555,14 +589,13 @@
         // ------------------ Firebase 랭킹 설정 ------------------
         // Firebase 콘솔에서 발급받은 본인의 firebaseConfig 객체로 아래 값을 교체해 주세요.
         const firebaseConfig = {
-    apiKey: "AIzaSyDbjxX0f7HEW76SFsBgw23AfLn5R0sDEaI",
-    authDomain: "isthismerge-d1568.firebaseapp.com",
-    projectId: "isthismerge-d1568",
-    storageBucket: "isthismerge-d1568.firebasestorage.app",
-    messagingSenderId: "1086307366548",
-    appId: "1:1086307366548:web:61e24e368448beb739e681"
-  };
-
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
 
         let db = null;
         let isFirebaseReady = false;
@@ -795,14 +828,29 @@
                 applyBgTexture(document.getElementById('skill-swap-btn'), uiConfig.skillBtnBg, uiConfig.skillBtnBgDisabled, uiConfig.skillBtnBgActive);
                 
                 applyBgTexture(document.getElementById('dictionary-content'), uiConfig.dictPopup);
+
+                // 나가기 팝업 및 동일한 확인 팝업들(데이터 삭제 확인, 랭킹 등록)에 나가기 팝업 텍스처 적용
                 applyBgTexture(document.getElementById('exit-content'), uiConfig.exitPopup);
                 applyBgTexture(document.getElementById('btn-exit-yes'), uiConfig.exitConfirmBtn);
                 applyBgTexture(document.getElementById('btn-exit-no'), uiConfig.exitCancelBtn);
+
+                applyBgTexture(document.getElementById('delete-save-content'), uiConfig.exitPopup);
+                applyBgTexture(document.getElementById('btn-delete-yes'), uiConfig.exitConfirmBtn);
+                applyBgTexture(document.getElementById('btn-delete-no'), uiConfig.exitCancelBtn);
+
+                applyBgTexture(document.getElementById('ranking-register-content'), uiConfig.exitPopup);
+                applyBgTexture(document.getElementById('btn-ranking-submit'), uiConfig.exitConfirmBtn);
+                applyBgTexture(document.getElementById('btn-ranking-cancel'), uiConfig.exitCancelBtn);
+
                 applyBgTexture(document.getElementById('btn-title-play'), uiConfig.titlePlayBtn);
                 applyBgTexture(document.getElementById('btn-title-history'), uiConfig.titleHistoryBtn);
                 applyBgTexture(document.getElementById('btn-title-ranking'), uiConfig.titleRankingBtn);
                 applyBgTexture(document.getElementById('btn-title-help'), uiConfig.titleHelpBtn);
-                applyBgTexture(document.getElementById('restart-btn'), uiConfig.titlePlayBtn);
+
+                // 게임 오버 화면 통계 박스, 타이틀로 버튼, 랭킹 등록 버튼
+                applyBgTexture(document.getElementById('go-stats'), uiConfig.gameOverStatsBox);
+                applyBgTexture(document.getElementById('restart-btn'), uiConfig.gameOverTitleBtn);
+                applyBgTexture(document.getElementById('btn-register-ranking'), uiConfig.gameOverRankingBtn);
 
                 // 플레이 기록 부문 버튼 (비활성 / 활성 별도 반영)
                 applyBgTexture(document.getElementById('tab-history-classic'), uiConfig.historyTabBtn, null, uiConfig.historyTabBtnActive);
@@ -1078,8 +1126,11 @@
                 const dateStr = formatRecordDate(record.timestamp);
 
                 const card = document.createElement('button');
-                card.className = 'relative w-full parchment-theme rounded-2xl px-[3cqw] py-[2cqh] border-[#dca773] shadow-lg flex items-center justify-between text-left hover:brightness-105 active:scale-[0.99] transition-all shrink-0 overflow-hidden';
+                card.className = 'relative parchment-theme rounded-2xl px-[2.5cqh] py-0 border-[#dca773] shadow-lg flex items-center justify-between text-left hover:brightness-105 active:scale-[0.99] transition-all shrink-0 overflow-hidden';
                 card.style.borderWidth = '0.4cqh';
+                card.style.height = '10cqh';
+                card.style.width = '80cqh';
+                card.style.aspectRatio = '8 / 1';
 
                 let badgeColor = 'bg-[#5a4231] text-white';
                 if (currentHistoryTab === 'classic') {
@@ -1089,25 +1140,25 @@
                 }
 
                 const ruleBadgeHtml = record.mode === 'custom'
-                    ? `<span class="bg-[#8b5a2b]/15 text-[#5a4231] px-[1.2cqw] py-[0.3cqh] rounded-lg font-extrabold" style="font-size: 2cqh;">${record.gridSize}x${record.gridSize} · 스킬 ${record.skillsDisabled ? '금지' : '허용'}</span>`
+                    ? `<span class="bg-[#8b5a2b]/15 text-[#5a4231] px-[1.2cqh] py-[0.25cqh] rounded-lg font-extrabold" style="font-size: 1.9cqh;">${record.gridSize}x${record.gridSize} · 스킬 ${record.skillsDisabled ? '금지' : '허용'}</span>`
                     : '';
 
                 card.innerHTML = `
-                    <div class="relative z-10 flex items-center gap-[2.5cqw]">
-                        <div class="${badgeColor} font-black rounded-xl flex items-center justify-center shrink-0 shadow-sm" style="width: 6.5cqh; height: 6.5cqh; font-size: 2.8cqh;">
+                    <div class="relative z-10 flex items-center gap-[2.2cqh]">
+                        <div class="${badgeColor} font-black rounded-xl flex items-center justify-center shrink-0 shadow-sm" style="width: 6.2cqh; height: 6.2cqh; font-size: 2.6cqh;">
                             #${index + 1}
                         </div>
-                        <div class="flex flex-col gap-[0.5cqh]">
-                            <div class="flex items-center gap-[1.5cqw] flex-wrap">
-                                <span class="font-black text-[#5a4231] leading-none" style="font-size: 3.6cqh;">${record.score.toLocaleString()}점</span>
+                        <div class="flex flex-col gap-[0.4cqh]">
+                            <div class="flex items-center gap-[1.4cqh] flex-wrap">
+                                <span class="font-black text-[#5a4231] leading-none" style="font-size: 3.3cqh;">${record.score.toLocaleString()}점</span>
                                 ${ruleBadgeHtml}
                             </div>
-                            <div class="font-bold text-[#8b5a2b]" style="font-size: 2.2cqh;">
+                            <div class="font-bold text-[#8b5a2b] leading-none" style="font-size: 2.0cqh;">
                                 최고 광물: ${maxMineralName} · ${dateStr}
                             </div>
                         </div>
                     </div>
-                    <span class="relative z-10 text-[#8b5a2b] font-black ml-[2cqw]" style="font-size: 3cqh;">▶</span>
+                    <span class="relative z-10 text-[#8b5a2b] font-black ml-[2cqh]" style="font-size: 2.8cqh;">▶</span>
                 `;
 
                 if (uiConfig && isValidPath(uiConfig.historySlotBtn)) {
@@ -1353,9 +1404,12 @@
                     const hasDetail = Boolean(record.board && record.stats);
 
                     const card = document.createElement(hasDetail ? 'button' : 'div');
-                    card.className = 'relative w-full parchment-theme rounded-2xl px-[3cqw] py-[2cqh] border-[#dca773] shadow-lg flex items-center justify-between text-left transition-all shrink-0 overflow-hidden'
+                    card.className = 'relative parchment-theme rounded-2xl px-[2.5cqh] py-0 border-[#dca773] shadow-lg flex items-center justify-between text-left transition-all shrink-0 overflow-hidden'
                         + (hasDetail ? ' hover:brightness-105 active:scale-[0.99] cursor-pointer' : '');
                     card.style.borderWidth = '0.4cqh';
+                    card.style.height = '10cqh';
+                    card.style.width = '80cqh';
+                    card.style.aspectRatio = '8 / 1';
 
                     let badgeColor = 'bg-[#5a4231] text-white';
                     if (index === 0) badgeColor = 'bg-yellow-500 text-slate-900';
@@ -1367,18 +1421,18 @@
                         : `최고 광물: ${escapeHtml(maxMineralName)}`;
 
                     card.innerHTML = `
-                        <div class="relative z-10 flex items-center gap-[2.5cqw] min-w-0 flex-1">
-                            <div class="${badgeColor} font-black rounded-xl flex items-center justify-center shrink-0 shadow-sm" style="width: 6.5cqh; height: 6.5cqh; font-size: 2.8cqh;">
+                        <div class="relative z-10 flex items-center gap-[2.2cqh] min-w-0 flex-1">
+                            <div class="${badgeColor} font-black rounded-xl flex items-center justify-center shrink-0 shadow-sm" style="width: 6.2cqh; height: 6.2cqh; font-size: 2.6cqh;">
                                 #${index + 1}
                             </div>
-                            <div class="flex flex-col gap-[0.5cqh] min-w-0">
-                                <span class="font-black text-[#5a4231] leading-none truncate" style="font-size: 3.4cqh;">${escapeHtml(record.name)}</span>
-                                <span class="font-bold text-[#8b5a2b] truncate" style="font-size: 2.1cqh;">${subText}</span>
+                            <div class="flex flex-col gap-[0.4cqh] min-w-0">
+                                <span class="font-black text-[#5a4231] leading-none truncate" style="font-size: 3.2cqh;">${escapeHtml(record.name)}</span>
+                                <span class="font-bold text-[#8b5a2b] leading-none truncate" style="font-size: 2.0cqh;">${subText}</span>
                             </div>
                         </div>
-                        <div class="relative z-10 flex items-center gap-[1.8cqw] shrink-0 ml-[2cqw]">
-                            <span class="font-black text-[#5a4231] text-right leading-none" style="font-size: 3.5cqh;">${record.score.toLocaleString()}점</span>
-                            ${hasDetail ? '<span class="text-[#8b5a2b] font-black" style="font-size: 2.8cqh;">▶</span>' : ''}
+                        <div class="relative z-10 flex items-center gap-[1.6cqh] shrink-0 ml-[2cqh]">
+                            <span class="font-black text-[#5a4231] text-right leading-none" style="font-size: 3.3cqh;">${record.score.toLocaleString()}점</span>
+                            ${hasDetail ? '<span class="text-[#8b5a2b] font-black" style="font-size: 2.6cqh;">▶</span>' : ''}
                         </div>
                     `;
 
@@ -1410,12 +1464,13 @@
             const input = document.getElementById('ranking-nickname-input');
             const msg = document.getElementById('ranking-register-msg');
             const submitBtn = document.getElementById('btn-ranking-submit');
+            const submitText = document.getElementById('btn-ranking-submit-text');
 
             scoreText.innerText = `최종 점수: ${lastClassicGameResult.score.toLocaleString()}점`;
             msg.innerText = '';
-            msg.className = 'min-h-[3cqh] mt-[1.2cqh] mb-[1.5cqh] font-bold text-center text-red-600 break-keep';
+            msg.className = 'min-h-[2.8cqh] mt-[1cqh] font-bold text-center text-red-600 break-keep leading-tight';
             submitBtn.disabled = false;
-            submitBtn.innerText = '등록';
+            submitText.innerText = '등록';
 
             try {
                 const savedNick = localStorage.getItem(LAST_NICKNAME_KEY);
@@ -1452,6 +1507,7 @@
             const input = document.getElementById('ranking-nickname-input');
             const msg = document.getElementById('ranking-register-msg');
             const submitBtn = document.getElementById('btn-ranking-submit');
+            const submitText = document.getElementById('btn-ranking-submit-text');
             const nickname = input.value.trim();
 
             if (nickname.length < 1 || nickname.length > 12) {
@@ -1461,13 +1517,13 @@
             }
 
             if (!isFirebaseReady || !db) {
-                msg.innerText = 'Firebase 설정이 필요합니다. (firebaseConfig 확인)';
+                msg.innerText = 'Firebase 설정이 필요합니다.';
                 return;
             }
 
             isSubmittingRanking = true;
             submitBtn.disabled = true;
-            submitBtn.innerText = '등록 중...';
+            submitText.innerText = '등록 중...';
             msg.innerText = '';
 
             try {
@@ -1493,7 +1549,7 @@
                 regBtn.classList.add('opacity-50', 'pointer-events-none');
                 regBtn.querySelector('span').innerText = '등록 완료';
 
-                msg.className = 'min-h-[3cqh] mt-[1.2cqh] mb-[1.5cqh] font-bold text-center text-green-700 break-keep';
+                msg.className = 'min-h-[2.8cqh] mt-[1cqh] font-bold text-center text-green-700 break-keep leading-tight';
                 msg.innerText = '랭킹에 성공적으로 등록되었습니다!';
 
                 setTimeout(() => {
@@ -1501,10 +1557,10 @@
                 }, 800);
             } catch (error) {
                 console.log('Ranking submit failed:', error);
-                msg.className = 'min-h-[3cqh] mt-[1.2cqh] mb-[1.5cqh] font-bold text-center text-red-600 break-keep';
-                msg.innerText = '랭킹 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+                msg.className = 'min-h-[2.8cqh] mt-[1cqh] font-bold text-center text-red-600 break-keep leading-tight';
+                msg.innerText = '등록에 실패했습니다. 다시 시도해 주세요.';
                 submitBtn.disabled = false;
-                submitBtn.innerText = '등록';
+                submitText.innerText = '등록';
             } finally {
                 isSubmittingRanking = false;
             }
@@ -1600,6 +1656,7 @@
 
         let appState = 'TITLE'; // TITLE, SAVES, HISTORY, RANKING, PLAYING
         let currentSaveSlot = null;
+        let pendingDeleteSlot = null;
 
         // 동적 룰 설정 변수
         let currentGridSize = 6;
@@ -1922,6 +1979,8 @@
             document.getElementById('history-screen').classList.add('hidden');
             document.getElementById('ranking-screen').classList.add('hidden');
             document.getElementById('ranking-register-modal').classList.add('hidden');
+            document.getElementById('delete-save-modal').classList.add('hidden');
+            document.getElementById('exit-modal').classList.add('hidden');
             document.getElementById('game-over').classList.add('hidden');
             
             const titleScreen = document.getElementById('title-screen');
@@ -1945,6 +2004,44 @@
             }, 300);
         }
 
+        function openDeleteSaveModal(slotNumber) {
+            pendingDeleteSlot = slotNumber;
+            const modal = document.getElementById('delete-save-modal');
+            const content = document.getElementById('delete-save-content');
+            const msg = document.getElementById('delete-save-message');
+            msg.innerHTML = `슬롯 ${slotNumber}의 진행 상황을<br>삭제하시겠습니까?`;
+
+            modal.classList.remove('hidden');
+            void modal.offsetWidth;
+            modal.classList.remove('opacity-0');
+            content.classList.remove('scale-95');
+        }
+
+        function closeDeleteSaveModal() {
+            const modal = document.getElementById('delete-save-modal');
+            const content = document.getElementById('delete-save-content');
+            modal.classList.add('opacity-0');
+            content.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                pendingDeleteSlot = null;
+            }, 300);
+        }
+
+        document.getElementById('btn-delete-no').addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            closeDeleteSaveModal();
+        });
+
+        document.getElementById('btn-delete-yes').addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            if (pendingDeleteSlot !== null) {
+                localStorage.removeItem(`merge_save_${pendingDeleteSlot}`);
+                renderSaveSlots();
+            }
+            closeDeleteSaveModal();
+        });
+
         function renderSaveSlots() {
             const container = document.getElementById('save-slots-container');
             container.innerHTML = '';
@@ -1952,11 +2049,20 @@
             for (let i = 1; i <= 3; i++) {
                 const dataStr = localStorage.getItem(`merge_save_${i}`);
                 const wrapper = document.createElement('div');
-                wrapper.className = 'flex gap-[2cqw] w-full items-center';
+                wrapper.className = 'flex items-center justify-center shrink-0';
+                wrapper.style.gap = '2.8cqh';
                 
                 const btn = document.createElement('button');
-                btn.className = 'relative flex-1 parchment-theme h-[14cqh] rounded-2xl flex flex-col justify-center px-[5cqw] border-[#dca773] active:scale-95 transition-transform text-left shadow-lg overflow-hidden';
+                btn.className = 'relative shrink-0 parchment-theme rounded-2xl flex flex-col justify-center px-[4cqh] border-[#dca773] active:scale-95 transition-transform text-left shadow-lg overflow-hidden';
                 btn.style.borderWidth = '0.5cqh';
+                btn.style.height = '14cqh';
+                if (dataStr) {
+                    btn.style.width = '56cqh';
+                    btn.style.aspectRatio = '4 / 1';
+                } else {
+                    btn.style.width = '70cqh';
+                    btn.style.aspectRatio = '5 / 1';
+                }
                 
                 if (dataStr) {
                     try {
@@ -2003,13 +2109,14 @@
 
                 if (dataStr) {
                     const delBtn = document.createElement('button');
-                    delBtn.className = 'relative h-[10cqh] aspect-square bg-red-500/80 hover:bg-red-500 text-white rounded-2xl flex items-center justify-center font-black active:scale-90 transition-transform shadow-md border-[0.3cqh] border-red-700 overflow-hidden';
+                    delBtn.className = 'relative shrink-0 bg-red-500/80 hover:bg-red-500 text-white rounded-2xl flex items-center justify-center font-black active:scale-90 transition-transform shadow-md border-[0.3cqh] border-red-700 overflow-hidden';
+                    delBtn.style.height = '11.2cqh';
+                    delBtn.style.width = '11.2cqh';
+                    delBtn.style.aspectRatio = '1 / 1';
                     delBtn.style.fontSize = '3.5cqh';
                     delBtn.innerHTML = '<span class="relative z-10">🗑️</span>';
                     delBtn.onclick = () => {
-                        if (confirm(`슬롯 ${i}의 진행 상황을 삭제하시겠습니까?`)) {
-                            localStorage.removeItem(`merge_save_${i}`); renderSaveSlots();
-                        }
+                        openDeleteSaveModal(i);
                     };
                     if (uiConfig && isValidPath(uiConfig.saveDelBtn)) applyBgTexture(delBtn, uiConfig.saveDelBtn);
                     wrapper.appendChild(delBtn);
@@ -2045,7 +2152,7 @@
         document.getElementById('btn-exit-no').addEventListener('pointerdown', (e) => {
             e.preventDefault();
             const modal = document.getElementById('exit-modal');
-            modal.classList.add('opacity-0'); document.getElementById('exit-content').classList.add('scale-95');
+            modal.classList.add('opacity-0'); document.getElementById('exit-content').classList.remove('scale-95');
             setTimeout(() => modal.classList.add('hidden'), 300);
         });
 
@@ -2053,6 +2160,7 @@
             e.preventDefault();
             const modal = document.getElementById('exit-modal');
             modal.classList.add('opacity-0');
+            document.getElementById('exit-content').classList.add('scale-95');
             setTimeout(() => {
                 modal.classList.add('hidden'); saveGameState(); showTitleScreen();
             }, 300);
