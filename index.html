@@ -171,8 +171,14 @@
 <body>
     <div id="game-container">
 
+        <!-- 초기 리소스 로딩 화면 -->
+        <div id="loading-screen" class="absolute inset-0 bg-[#1a1525] z-[100] flex flex-col items-center justify-center pointer-events-auto transition-opacity duration-300">
+            <div class="w-[7cqh] h-[7cqh] border-[0.7cqh] border-[#dca773]/30 border-t-[#fde047] rounded-full animate-spin mb-[2.5cqh]"></div>
+            <span class="font-black text-[#f4e4bc] tracking-wider" style="font-size: 3.2cqh;">리소스 불러오는 중...</span>
+        </div>
+
         <!-- 타이틀 화면 -->
-        <div id="title-screen" class="absolute inset-0 bg-[#1a1525] z-50 flex flex-col items-center justify-center pointer-events-auto transition-opacity duration-300 overflow-hidden">
+        <div id="title-screen" class="hidden opacity-0 absolute inset-0 bg-[#1a1525] z-50 flex flex-col items-center justify-center pointer-events-auto transition-opacity duration-300 overflow-hidden">
             <img id="title-bg-img" class="hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0" style="image-rendering: pixelated; object-fit: cover;">
             <div id="title-logo-container" class="relative z-10 mb-[5cqh] flex items-center justify-center w-full h-[25cqh]">
                 <h1 id="title-logo-text" class="font-black text-transparent bg-clip-text bg-gradient-to-b from-[#fde047] to-[#dca773] drop-shadow-2xl text-center leading-none" style="font-size: 14cqh; -webkit-text-stroke: 0.02em #5a4231;">
@@ -500,7 +506,7 @@
                     <button id="btn-exit-no" class="relative bg-slate-300 text-slate-800 rounded-xl font-black active:scale-95 transition-transform overflow-hidden flex items-center justify-center shrink-0" style="width: calc(50cqh * 5 / 3 * 0.4); height: calc(50cqh * 5 / 3 * 0.4 / 3); aspect-ratio: 3 / 1; font-size: 3.2cqh;">
                         <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">취소</span>
                     </button>
-                    <button id="btn-exit-yes" class="relative bg-[#dca773] text-white rounded-xl font-black active:scale-95 transition-transform shadow-md overflow-hidden flex items-center justify-center shrink-0" style="width: calc(50cqh * 5 / 3 * 0.4); height: calc(50cqh * 5 / 3 * 0.4 / 3); aspect-ratio: 3 / 1; font-size: 3.2cqh;">
+                    <button id="btn-exit-yes" class="relative bg-[#dca773] text-black rounded-xl font-black active:scale-95 transition-transform shadow-md overflow-hidden flex items-center justify-center shrink-0" style="width: calc(50cqh * 5 / 3 * 0.4); height: calc(50cqh * 5 / 3 * 0.4 / 3); aspect-ratio: 3 / 1; font-size: 3.2cqh;">
                         <span class="relative z-10" style="-webkit-text-stroke: 0.02em transparent;">나가기</span>
                     </button>
                 </div>
@@ -626,9 +632,9 @@
         let uiConfig = {};
         let soundConfig = {};
         const loadedSounds = {};
+        const preloadedImageCache = {};
         let gameBgImg = null;
         let gameTileImg = null;
-
         let ruleDescriptions = {
             classic: "기본적인 6x6 필드에서 스킬을 활용하여 플레이하는 클래식 모드입니다.",
             custom: "자신만의 규칙을 설정하여 게임을 플레이하는 커스텀 모드입니다.",
@@ -640,6 +646,30 @@
             return config && config.path && config.path.trim() !== "" && config.path.trim() !== "resources/textures/";
         }
 
+        function preloadImage(src) {
+            return new Promise((resolve) => {
+                if (!src || src.trim() === "" || src.trim() === "resources/textures/") {
+                    resolve(null);
+                    return;
+                }
+                if (Object.prototype.hasOwnProperty.call(preloadedImageCache, src)) {
+                    resolve(preloadedImageCache[src]);
+                    return;
+                }
+                const img = new Image();
+                img.onload = () => {
+                    preloadedImageCache[src] = img;
+                    resolve(img);
+                };
+                img.onerror = () => {
+                    console.log('Image Load Failed:', src);
+                    preloadedImageCache[src] = null;
+                    resolve(null);
+                };
+                img.src = src;
+            });
+        }
+
         async function loadSoundData() {
             try {
                 const response = await fetch('sounds.json');
@@ -648,10 +678,12 @@
                 soundConfig = data.sounds || {};
 
                 for (const key in soundConfig) {
-                    const soundData = soundConfig[key];
-                    if (soundData && soundData.path && soundData.path.trim() !== "") {
-                        const audio = new Audio(soundData.path);
-                        audio.volume = soundData.volume !== undefined ? soundData.volume : 1.0;
+                    const cfg = soundConfig[key];
+                    if (cfg && cfg.path && cfg.path.trim() !== "") {
+                        const audio = new Audio();
+                        audio.preload = 'auto';
+                        audio.src = cfg.path;
+                        audio.volume = cfg.volume !== undefined ? Math.max(0, Math.min(1, cfg.volume)) : 1.0;
                         loadedSounds[key] = audio;
                     }
                 }
@@ -661,13 +693,14 @@
         }
 
         function playSound(key) {
-            const audio = loadedSounds[key];
-            if (audio) {
-                const clone = audio.cloneNode();
-                clone.volume = audio.volume;
-                clone.play().catch(e => {
-                    console.log('Audio play failed:', e);
-                });
+            try {
+                const baseAudio = loadedSounds[key];
+                if (!baseAudio) return;
+                const soundInstance = baseAudio.cloneNode();
+                soundInstance.volume = baseAudio.volume;
+                soundInstance.play().catch(() => {});
+            } catch (error) {
+                console.log('Sound Play Failed:', key, error);
             }
         }
 
@@ -675,12 +708,15 @@
             const hasNormal = isValidPath(config);
             const hasDisabled = isValidPath(disabledConfig);
             const hasActive = isValidPath(activeConfig);
-            if (!el || (!hasNormal && !hasActive)) return;
+            if (!el || (!hasNormal && !hasActive)) return Promise.resolve();
 
-            const primaryPath = hasNormal ? config.path : activeConfig.path;
-            const img = new Image();
-            img.src = primaryPath;
-            img.onload = () => {
+            return Promise.all([
+                hasNormal ? preloadImage(config.path) : Promise.resolve(null),
+                hasDisabled ? preloadImage(disabledConfig.path) : Promise.resolve(null),
+                hasActive ? preloadImage(activeConfig.path) : Promise.resolve(null)
+            ]).then(([normalImg, disabledImg, activeImg]) => {
+                if (!normalImg && !activeImg) return;
+
                 if (!el.classList.contains('absolute') && !el.classList.contains('fixed')) {
                     el.classList.add('relative');
                 }
@@ -693,21 +729,21 @@
                     el.appendChild(bgImg);
                 }
 
-                if (hasNormal) {
+                if (normalImg) {
                     bgImg.dataset.normalSrc = config.path;
                     bgImg.dataset.normalScale = config.scale !== undefined ? config.scale : 100;
                 } else {
                     delete bgImg.dataset.normalSrc;
                     delete bgImg.dataset.normalScale;
                 }
-                if (hasDisabled) {
+                if (disabledImg) {
                     bgImg.dataset.disabledSrc = disabledConfig.path;
                     bgImg.dataset.disabledScale = disabledConfig.scale !== undefined ? disabledConfig.scale : 100;
                 } else {
                     delete bgImg.dataset.disabledSrc;
                     delete bgImg.dataset.disabledScale;
                 }
-                if (hasActive) {
+                if (activeImg) {
                     bgImg.dataset.activeSrc = activeConfig.path;
                     bgImg.dataset.activeScale = activeConfig.scale !== undefined ? activeConfig.scale : 100;
                 } else {
@@ -722,50 +758,78 @@
                 bgImg.style.objectFit = 'contain';
 
                 setSkillState(el, el.dataset.textureState || 'normal');
-            };
+            });
         }
 
         function applyIconTexture(el, config, fallbackEmoji) {
-            if (!el) return;
+            if (!el) return Promise.resolve();
             if (isValidPath(config)) {
                 const scale = config.scale !== undefined ? config.scale : 60;
-                el.innerHTML = `<img src="${config.path}" style="width: ${scale}%; height: ${scale}%; object-fit: contain; position: relative; z-index: 10; image-rendering: pixelated;" onerror="this.outerHTML='${fallbackEmoji}'">`;
+                return preloadImage(config.path).then((img) => {
+                    if (img) {
+                        el.innerHTML = `<img src="${config.path}" style="width: ${scale}%; height: ${scale}%; object-fit: contain; position: relative; z-index: 10; image-rendering: pixelated;">`;
+                    } else {
+                        el.innerText = fallbackEmoji;
+                    }
+                });
             } else {
                 el.innerText = fallbackEmoji;
+                return Promise.resolve();
             }
         }
         
         function setSkillState(btn, state) {
             if (!btn) return;
             btn.dataset.textureState = state;
+
             const bgImg = btn.querySelector('.bg-texture-img');
-            if (!bgImg) return;
+            if (bgImg) {
+                let targetSrc = '';
+                let targetScale = 100;
 
-            let targetSrc = null;
-            let targetScale = 100;
+                if (state === 'disabled' && bgImg.dataset.disabledSrc) {
+                    targetSrc = bgImg.dataset.disabledSrc;
+                    targetScale = bgImg.dataset.disabledScale || 100;
+                } else if (state === 'active' && bgImg.dataset.activeSrc) {
+                    targetSrc = bgImg.dataset.activeSrc;
+                    targetScale = bgImg.dataset.activeScale || 100;
+                } else if (bgImg.dataset.normalSrc) {
+                    targetSrc = bgImg.dataset.normalSrc;
+                    targetScale = bgImg.dataset.normalScale || 100;
+                } else if (bgImg.dataset.activeSrc) {
+                    targetSrc = bgImg.dataset.activeSrc;
+                    targetScale = bgImg.dataset.activeScale || 100;
+                }
 
-            if (state === 'disabled' && bgImg.dataset.disabledSrc) {
-                targetSrc = bgImg.dataset.disabledSrc;
-                targetScale = bgImg.dataset.disabledScale || 100;
-            } else if (state === 'active' && bgImg.dataset.activeSrc) {
-                targetSrc = bgImg.dataset.activeSrc;
-                targetScale = bgImg.dataset.activeScale || 100;
-            } else if (bgImg.dataset.normalSrc) {
-                targetSrc = bgImg.dataset.normalSrc;
-                targetScale = bgImg.dataset.normalScale || 100;
+                if (targetSrc) {
+                    btn.classList.add('has-ui-texture');
+                    bgImg.src = targetSrc;
+                    bgImg.style.width = `${targetScale}%`;
+                    bgImg.style.height = `${targetScale}%`;
+
+                    if (state === 'disabled' && !bgImg.dataset.disabledSrc) {
+                        bgImg.style.filter = 'brightness(60%) grayscale(50%)';
+                    } else if (state === 'active' && !bgImg.dataset.activeSrc) {
+                        bgImg.style.filter = 'brightness(115%) drop-shadow(0 0 6px rgba(253, 224, 71, 0.85))';
+                    } else {
+                        bgImg.style.filter = 'none';
+                    }
+                    return;
+                }
             }
 
-            if (targetSrc) {
-                bgImg.src = targetSrc;
-                bgImg.style.width = `${targetScale}%`;
-                bgImg.style.height = `${targetScale}%`;
-                bgImg.classList.remove('hidden');
-                btn.classList.remove('parchment-theme', 'bg-slate-300', 'bg-[#dca773]', 'bg-slate-700', 'bg-slate-800/80', 'bg-white', 'hover:bg-slate-100');
-                btn.classList.add('has-ui-texture');
-                btn.style.borderWidth = '0px';
-            } else {
-                bgImg.classList.add('hidden');
-                btn.classList.remove('has-ui-texture');
+            btn.classList.remove('has-ui-texture');
+            if (btn.classList.contains('dynamic-skill-btn')) {
+                if (state === 'disabled') {
+                    btn.style.filter = 'brightness(65%) grayscale(40%)';
+                    btn.style.transform = '';
+                } else if (state === 'active') {
+                    btn.style.filter = 'brightness(110%)';
+                    btn.style.transform = 'scale(1.08)';
+                } else {
+                    btn.style.filter = 'none';
+                    btn.style.transform = '';
+                }
             }
         }
 
@@ -776,98 +840,115 @@
                 const data = await response.json();
                 uiConfig = data.ui || {};
 
+                const uiTasks = [];
+
                 if (isValidPath(uiConfig.titleLogo)) {
-                    const logoImg = document.getElementById('title-logo-img');
-                    const logoText = document.getElementById('title-logo-text');
-                    const logoScale = uiConfig.titleLogo.scale !== undefined ? uiConfig.titleLogo.scale : 100;
-                    logoImg.src = uiConfig.titleLogo.path;
-                    logoImg.style.width = `${logoScale}%`;
-                    logoImg.style.height = `${logoScale}%`;
-                    logoImg.classList.remove('hidden');
-                    logoText.classList.add('hidden');
+                    uiTasks.push(preloadImage(uiConfig.titleLogo.path).then((img) => {
+                        if (img) {
+                            const logoImg = document.getElementById('title-logo-img');
+                            const logoText = document.getElementById('title-logo-text');
+                            const logoScale = uiConfig.titleLogo.scale !== undefined ? uiConfig.titleLogo.scale : 100;
+                            logoImg.src = uiConfig.titleLogo.path;
+                            logoImg.style.width = `${logoScale}%`;
+                            logoImg.style.height = `${logoScale}%`;
+                            logoImg.classList.remove('hidden');
+                            logoText.classList.add('hidden');
+                        }
+                    }));
                 }
 
                 if (isValidPath(uiConfig.titleBg)) {
-                    const bgTestImg = new Image();
-                    bgTestImg.src = uiConfig.titleBg.path;
-                    bgTestImg.onload = () => {
+                    uiTasks.push(preloadImage(uiConfig.titleBg.path).then((img) => {
                         const titleBgEl = document.getElementById('title-bg-img');
-                        if (titleBgEl) {
+                        if (img && titleBgEl) {
                             const bgScale = uiConfig.titleBg.scale !== undefined ? uiConfig.titleBg.scale : 100;
                             titleBgEl.src = uiConfig.titleBg.path;
                             titleBgEl.style.width = `${bgScale}%`;
                             titleBgEl.style.height = `${bgScale}%`;
                             titleBgEl.classList.remove('hidden');
                         }
-                    };
+                    }));
                 }
 
                 if (isValidPath(uiConfig.gameBg)) {
-                    const img = new Image();
-                    img.src = uiConfig.gameBg.path;
-                    img.onload = () => {
-                        gameBgImg = img;
-                        if (currentDetailRecord) drawHistoryBoard(currentDetailRecord);
-                    };
+                    uiTasks.push(preloadImage(uiConfig.gameBg.path).then((img) => {
+                        if (img) {
+                            gameBgImg = img;
+                            if (currentDetailRecord) drawHistoryBoard(currentDetailRecord);
+                        }
+                    }));
                 }
 
                 if (isValidPath(uiConfig.gameTile)) {
-                    const img = new Image();
-                    img.src = uiConfig.gameTile.path;
-                    img.onload = () => {
-                        gameTileImg = img;
-                        if (currentDetailRecord) drawHistoryBoard(currentDetailRecord);
-                    };
+                    uiTasks.push(preloadImage(uiConfig.gameTile.path).then((img) => {
+                        if (img) {
+                            gameTileImg = img;
+                            if (currentDetailRecord) drawHistoryBoard(currentDetailRecord);
+                        }
+                    }));
                 }
 
-                applyBgTexture(document.getElementById('dictionary-btn'), uiConfig.dictBtn);
-                applyBgTexture(document.getElementById('exit-btn'), uiConfig.exitBtnBg);
-                applyBgTexture(document.getElementById('spawn-btn'), uiConfig.spawnBtn);
+                // 동적 생성 슬롯/카드용 텍스처 사전 로딩
+                [
+                    uiConfig.saveSlotBtn,
+                    uiConfig.saveSlotBtnFilled,
+                    uiConfig.saveDelBtn,
+                    uiConfig.historySlotBtn,
+                    uiConfig.rankingSlotBtn
+                ].forEach((cfg) => {
+                    if (isValidPath(cfg)) uiTasks.push(preloadImage(cfg.path));
+                });
+
+                uiTasks.push(applyBgTexture(document.getElementById('dictionary-btn'), uiConfig.dictBtn));
+                uiTasks.push(applyBgTexture(document.getElementById('exit-btn'), uiConfig.exitBtnBg));
+                uiTasks.push(applyBgTexture(document.getElementById('spawn-btn'), uiConfig.spawnBtn));
                 
-                applyBgTexture(document.getElementById('skill-pin-btn'), uiConfig.skillBtnBg, uiConfig.skillBtnBgDisabled, uiConfig.skillBtnBgActive);
-                applyBgTexture(document.getElementById('skill-hammer-btn'), uiConfig.skillBtnBg, uiConfig.skillBtnBgDisabled, uiConfig.skillBtnBgActive);
-                applyBgTexture(document.getElementById('skill-swap-btn'), uiConfig.skillBtnBg, uiConfig.skillBtnBgDisabled, uiConfig.skillBtnBgActive);
+                uiTasks.push(applyBgTexture(document.getElementById('skill-pin-btn'), uiConfig.skillBtnBg, uiConfig.skillBtnBgDisabled, uiConfig.skillBtnBgActive));
+                uiTasks.push(applyBgTexture(document.getElementById('skill-hammer-btn'), uiConfig.skillBtnBg, uiConfig.skillBtnBgDisabled, uiConfig.skillBtnBgActive));
+                uiTasks.push(applyBgTexture(document.getElementById('skill-swap-btn'), uiConfig.skillBtnBg, uiConfig.skillBtnBgDisabled, uiConfig.skillBtnBgActive));
                 
-                applyBgTexture(document.getElementById('dictionary-content'), uiConfig.dictPopup);
+                uiTasks.push(applyBgTexture(document.getElementById('dictionary-content'), uiConfig.dictPopup));
 
                 // 나가기 팝업 및 동일한 확인 팝업들(데이터 삭제 확인, 랭킹 등록)에 나가기 팝업 텍스처 적용
-                applyBgTexture(document.getElementById('exit-content'), uiConfig.exitPopup);
-                applyBgTexture(document.getElementById('btn-exit-yes'), uiConfig.exitConfirmBtn);
-                applyBgTexture(document.getElementById('btn-exit-no'), uiConfig.exitCancelBtn);
+                uiTasks.push(applyBgTexture(document.getElementById('exit-content'), uiConfig.exitPopup));
+                uiTasks.push(applyBgTexture(document.getElementById('btn-exit-yes'), uiConfig.exitConfirmBtn));
+                uiTasks.push(applyBgTexture(document.getElementById('btn-exit-no'), uiConfig.exitCancelBtn));
 
-                applyBgTexture(document.getElementById('delete-save-content'), uiConfig.exitPopup);
-                applyBgTexture(document.getElementById('btn-delete-yes'), uiConfig.exitConfirmBtn);
-                applyBgTexture(document.getElementById('btn-delete-no'), uiConfig.exitCancelBtn);
+                uiTasks.push(applyBgTexture(document.getElementById('delete-save-content'), uiConfig.exitPopup));
+                uiTasks.push(applyBgTexture(document.getElementById('btn-delete-yes'), uiConfig.exitConfirmBtn));
+                uiTasks.push(applyBgTexture(document.getElementById('btn-delete-no'), uiConfig.exitCancelBtn));
 
-                applyBgTexture(document.getElementById('ranking-register-content'), uiConfig.exitPopup);
-                applyBgTexture(document.getElementById('btn-ranking-submit'), uiConfig.exitConfirmBtn);
-                applyBgTexture(document.getElementById('btn-ranking-cancel'), uiConfig.exitCancelBtn);
+                uiTasks.push(applyBgTexture(document.getElementById('ranking-register-content'), uiConfig.exitPopup));
+                uiTasks.push(applyBgTexture(document.getElementById('btn-ranking-submit'), uiConfig.exitConfirmBtn));
+                uiTasks.push(applyBgTexture(document.getElementById('btn-ranking-cancel'), uiConfig.exitCancelBtn));
 
-                applyBgTexture(document.getElementById('btn-title-play'), uiConfig.titlePlayBtn);
-                applyBgTexture(document.getElementById('btn-title-history'), uiConfig.titleHistoryBtn);
-                applyBgTexture(document.getElementById('btn-title-ranking'), uiConfig.titleRankingBtn);
-                applyBgTexture(document.getElementById('btn-title-help'), uiConfig.titleHelpBtn);
+                uiTasks.push(applyBgTexture(document.getElementById('btn-title-play'), uiConfig.titlePlayBtn));
+                uiTasks.push(applyBgTexture(document.getElementById('btn-title-history'), uiConfig.titleHistoryBtn));
+                uiTasks.push(applyBgTexture(document.getElementById('btn-title-ranking'), uiConfig.titleRankingBtn));
+                uiTasks.push(applyBgTexture(document.getElementById('btn-title-help'), uiConfig.titleHelpBtn));
 
                 // 게임 오버 화면 통계 박스, 타이틀로 버튼, 랭킹 등록 버튼
-                applyBgTexture(document.getElementById('go-stats'), uiConfig.gameOverStatsBox);
-                applyBgTexture(document.getElementById('restart-btn'), uiConfig.gameOverTitleBtn);
-                applyBgTexture(document.getElementById('btn-register-ranking'), uiConfig.gameOverRankingBtn);
+                uiTasks.push(applyBgTexture(document.getElementById('go-stats'), uiConfig.gameOverStatsBox));
+                uiTasks.push(applyBgTexture(document.getElementById('restart-btn'), uiConfig.gameOverTitleBtn));
+                uiTasks.push(applyBgTexture(document.getElementById('btn-register-ranking'), uiConfig.gameOverRankingBtn));
 
                 // 플레이 기록 부문 버튼 (비활성 / 활성 별도 반영)
-                applyBgTexture(document.getElementById('tab-history-classic'), uiConfig.historyTabBtn, null, uiConfig.historyTabBtnActive);
-                applyBgTexture(document.getElementById('tab-history-custom'), uiConfig.historyTabBtn, null, uiConfig.historyTabBtnActive);
+                uiTasks.push(applyBgTexture(document.getElementById('tab-history-classic'), uiConfig.historyTabBtn, null, uiConfig.historyTabBtnActive));
+                uiTasks.push(applyBgTexture(document.getElementById('tab-history-custom'), uiConfig.historyTabBtn, null, uiConfig.historyTabBtnActive));
 
                 // 게임 룰 설정 팝업창 및 버튼들
-                applyBgTexture(document.getElementById('rule-content'), uiConfig.rulePopup);
-                applyBgTexture(document.getElementById('rule-mode-btn'), uiConfig.ruleModeBtn, null, uiConfig.ruleModeBtnCustom);
-                applyBgTexture(document.getElementById('btn-rule-cancel'), uiConfig.ruleCancelBtn);
-                applyBgTexture(document.getElementById('btn-rule-start'), uiConfig.ruleStartBtn);
+                uiTasks.push(applyBgTexture(document.getElementById('rule-content'), uiConfig.rulePopup));
+                uiTasks.push(applyBgTexture(document.getElementById('rule-mode-btn'), uiConfig.ruleModeBtn, null, uiConfig.ruleModeBtnCustom));
+                uiTasks.push(applyBgTexture(document.getElementById('btn-rule-cancel'), uiConfig.ruleCancelBtn));
+                uiTasks.push(applyBgTexture(document.getElementById('btn-rule-start'), uiConfig.ruleStartBtn));
 
-                applyIconTexture(document.getElementById('skill-pin-icon'), uiConfig.skillPinIcon, '📌');
-                applyIconTexture(document.getElementById('skill-hammer-icon'), uiConfig.skillHammerIcon, '⛏️');
-                applyIconTexture(document.getElementById('skill-swap-icon'), uiConfig.skillSwapIcon, '🔁');
-                applyIconTexture(document.getElementById('exit-icon'), uiConfig.exitBtnIcon, '🚪');
-                applyIconTexture(document.getElementById('dict-btn-icon'), uiConfig.dictBtnIcon, '📖');
+                uiTasks.push(applyIconTexture(document.getElementById('skill-pin-icon'), uiConfig.skillPinIcon, '📌'));
+                uiTasks.push(applyIconTexture(document.getElementById('skill-hammer-icon'), uiConfig.skillHammerIcon, '⛏️'));
+                uiTasks.push(applyIconTexture(document.getElementById('skill-swap-icon'), uiConfig.skillSwapIcon, '🔁'));
+                uiTasks.push(applyIconTexture(document.getElementById('exit-icon'), uiConfig.exitBtnIcon, '🚪'));
+                uiTasks.push(applyIconTexture(document.getElementById('dict-btn-icon'), uiConfig.dictBtnIcon, '📖'));
+
+                await Promise.all(uiTasks);
             } catch (error) {
                 console.log('ui.json Load Failed:', error);
             }
@@ -1127,10 +1208,12 @@
                 const dateStr = formatRecordDate(record.timestamp);
 
                 const card = document.createElement('button');
-                card.className = 'relative parchment-theme rounded-2xl px-[2.5cqh] py-0 border-[#dca773] shadow-lg flex items-center justify-between text-left hover:brightness-105 active:scale-[0.99] transition-all shrink-0 overflow-hidden';
+                card.className = 'relative parchment-theme rounded-2xl px-[2.5cqh] py-0 border-[#dca773] shadow-lg flex items-center justify-between text-left hover:brightness-105 active:scale-[0.99] transition-all shrink-0 overflow-hidden box-border';
                 card.style.borderWidth = '0.4cqh';
                 card.style.height = '10cqh';
                 card.style.width = '80cqh';
+                card.style.minHeight = '10cqh';
+                card.style.maxHeight = '10cqh';
                 card.style.aspectRatio = '8 / 1';
 
                 let badgeColor = 'bg-[#5a4231] text-white';
@@ -1141,25 +1224,27 @@
                 }
 
                 const ruleBadgeHtml = record.mode === 'custom'
-                    ? `<span class="bg-[#8b5a2b]/15 text-[#5a4231] px-[1.2cqh] py-[0.25cqh] rounded-lg font-extrabold" style="font-size: 1.9cqh;">${record.gridSize}x${record.gridSize} · 스킬 ${record.skillsDisabled ? '금지' : '허용'}</span>`
+                    ? `<span class="bg-[#8b5a2b]/15 text-[#5a4231] px-[1.2cqh] py-[0.25cqh] rounded-lg font-extrabold shrink-0" style="font-size: 1.9cqh;">${record.gridSize}x${record.gridSize} · 스킬 ${record.skillsDisabled ? '금지' : '허용'}</span>`
                     : '';
 
                 card.innerHTML = `
-                    <div class="relative z-10 flex items-center gap-[2.2cqh]">
+                    <div class="relative z-10 flex items-center gap-[2.2cqh] min-w-0 flex-1">
                         <div class="${badgeColor} font-black rounded-xl flex items-center justify-center shrink-0 shadow-sm" style="width: 6.2cqh; height: 6.2cqh; font-size: 2.6cqh;">
                             #${index + 1}
                         </div>
-                        <div class="flex flex-col gap-[0.4cqh]">
-                            <div class="flex items-center gap-[1.4cqh] flex-wrap">
-                                <span class="font-black text-[#5a4231] leading-none" style="font-size: 3.3cqh;">${record.score.toLocaleString()}점</span>
+                        <div class="flex flex-col gap-[0.4cqh] min-w-0">
+                            <div class="flex items-center gap-[1.4cqh] min-w-0">
+                                <span class="font-black text-[#5a4231] leading-none truncate" style="font-size: 3.3cqh;">${record.score.toLocaleString()}점</span>
                                 ${ruleBadgeHtml}
                             </div>
-                            <div class="font-bold text-[#8b5a2b] leading-none" style="font-size: 2.0cqh;">
+                            <div class="font-bold text-[#8b5a2b] leading-none truncate" style="font-size: 2.0cqh;">
                                 최고 광물: ${maxMineralName} · ${dateStr}
                             </div>
                         </div>
                     </div>
-                    <span class="relative z-10 text-[#8b5a2b] font-black ml-[2cqh]" style="font-size: 2.8cqh;">▶</span>
+                    <div class="relative z-10 flex items-center shrink-0 ml-[2cqh]">
+                        <span class="text-[#8b5a2b] font-black" style="font-size: 2.6cqh;">▶</span>
+                    </div>
                 `;
 
                 if (uiConfig && isValidPath(uiConfig.historySlotBtn)) {
@@ -1608,15 +1693,18 @@
                 
                 const declaredTotal = data.totalCount || 10;
                 let validMaxLevel = 0;
+                const texturePromises = [];
                 
                 for (let i = 1; i <= declaredTotal; i++) {
                     if (externalMinerals[i]) {
                         validMaxLevel = i;
                         const path = externalMinerals[i].texturePath;
                         if (path && path.trim() !== "resources/textures/" && path.trim() !== "") {
-                            const img = new Image();
-                            img.src = path;
-                            preloadedTextures[i] = img;
+                            texturePromises.push(
+                                preloadImage(path).then((img) => {
+                                    if (img) preloadedTextures[i] = img;
+                                })
+                            );
                         }
                     } else {
                         if (i <= 10) validMaxLevel = i;
@@ -1624,6 +1712,7 @@
                     }
                 }
                 MAX_LEVEL = validMaxLevel > 0 ? validMaxLevel : 10;
+                await Promise.all(texturePromises);
             } catch (error) {
                 console.log('minerals.json Load Failed:', error);
                 MAX_LEVEL = 10;
@@ -3171,6 +3260,14 @@
             resize();
             showTitleScreen();
             requestAnimationFrame(draw);
+
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+                loadingScreen.classList.add('opacity-0');
+                setTimeout(() => {
+                    loadingScreen.classList.add('hidden');
+                }, 300);
+            }
         };
     </script>
 </body>
