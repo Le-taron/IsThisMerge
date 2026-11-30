@@ -105,7 +105,7 @@
 "scale": 60
 },
 "historyTabBtn": {
-"path": "",
+"path": "resources/textures/btn_entry.png",
 "scale": 100
 },
 "historyTabBtnActive": {
@@ -125,11 +125,23 @@
 "scale": 100
 },
 "ruleCancelBtn": {
-"path": "",
+"path": "resources/textures/btn_cancel.png",
 "scale": 100
 },
 "ruleStartBtn": {
 "path": "resources/textures/",
+"scale": 100
+},
+"gameOverStatsBox": {
+"path": "",
+"scale": 100
+},
+"gameOverTitleBtn": {
+"path": "resources/textures/btn_go_to_main.png",
+"scale": 100
+},
+"gameOverRankingBtn": {
+"path": "resources/textures/btn_entry.png",
 "scale": 100
 },
 "skillBtnBgDisabled": {
