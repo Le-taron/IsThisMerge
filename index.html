@@ -166,6 +166,19 @@
             -webkit-user-select: text;
             touch-action: manipulation;
         }
+
+        /* 플레이 기록 및 랭킹 항목 버튼 규격 강제 고정 (세로 10cqh, 가로 80cqh, 8:1 비율) */
+        .record-item-card {
+            width: 80cqh !important;
+            min-width: 80cqh !important;
+            max-width: 80cqh !important;
+            height: 10cqh !important;
+            min-height: 10cqh !important;
+            max-height: 10cqh !important;
+            aspect-ratio: 8 / 1 !important;
+            flex: 0 0 10cqh !important;
+            box-sizing: border-box !important;
+        }
     </style>
 </head>
 <body>
@@ -235,7 +248,28 @@
             </div>
 
             <!-- 기록 리스트 영역 -->
-            <div id="history-list-container" class="w-[84cqh] flex-1 min-h-0 overflow-y-auto custom-scrollbar flex flex-col items-center gap-[1.6cqh]">
+            <div id="history-list-container" class="w-full flex-1 min-h-0 overflow-y-auto custom-scrollbar flex flex-col items-center gap-[1.6cqh] py-[0.5cqh]">
+                <!-- JS에서 동적 생성 -->
+            </div>
+
+            <button id="btn-history-back" class="mt-[3cqh] text-white/70 font-bold hover:text-white transition-colors shrink-0" style="font-size: 3.8cqh;">
+                돌아가기
+            </button>
+        </div>
+
+        <!-- 온라인 랭킹 화면 -->
+        <div id="ranking-screen" class="hidden absolute inset-0 bg-[#1a1525] z-50 flex flex-col items-center py-[4cqh] px-[4cqw] pointer-events-auto opacity-0 transition-opacity duration-300">
+            <h2 class="font-black text-white drop-shadow-lg mb-[2.5cqh] shrink-0" style="font-size: 6.5cqh; -webkit-text-stroke: 0.02em black;">랭킹</h2>
+            
+            <div class="w-[80cqh] flex items-center justify-between text-slate-400 font-bold mb-[1.5cqh] shrink-0" style="font-size: 2.2cqh;">
+                <span>클래식 모드 · 상위 50명</span>
+                <button id="btn-ranking-refresh" class="text-white/80 hover:text-white active:scale-95 transition-all px-[1.5cqw] py-[0.5cqh] rounded-lg bg-slate-800/80 border border-slate-600">
+                    새로고침
+                </button>
+            </div>
+
+            <!-- 랭킹 리스트 영역 -->
+            <div id="ranking-list-container" class="w-full flex-1 min-h-0 overflow-y-auto custom-scrollbar flex flex-col items-center gap-[1.6cqh] py-[0.5cqh]">
                 <!-- JS에서 동적 생성 -->
             </div>
 
@@ -610,6 +644,7 @@
     messagingSenderId: "1086307366548",
     appId: "1:1086307366548:web:61e24e368448beb739e681"
   };
+
 
         let db = null;
         let isFirebaseReady = false;
@@ -1216,12 +1251,10 @@
                 const dateStr = formatRecordDate(record.timestamp);
 
                 const card = document.createElement('button');
-                card.className = 'relative parchment-theme rounded-2xl px-[2.5cqh] py-0 border-[#dca773] shadow-lg flex items-center justify-between text-left hover:brightness-105 active:scale-[0.99] transition-all shrink-0 overflow-hidden box-border';
+                card.className = 'record-item-card relative parchment-theme rounded-2xl px-[2.5cqh] py-0 border-[#dca773] shadow-lg flex items-center justify-between text-left hover:brightness-105 active:scale-[0.99] transition-all shrink-0 overflow-hidden box-border';
                 card.style.borderWidth = '0.4cqh';
                 card.style.height = '10cqh';
                 card.style.width = '80cqh';
-                card.style.minHeight = '10cqh';
-                card.style.maxHeight = '10cqh';
                 card.style.aspectRatio = '8 / 1';
 
                 let badgeColor = 'bg-[#5a4231] text-white';
@@ -1498,13 +1531,11 @@
                     const hasDetail = Boolean(record.board && record.stats);
 
                     const card = document.createElement(hasDetail ? 'button' : 'div');
-                    card.className = 'relative parchment-theme rounded-2xl px-[2.5cqh] py-0 border-[#dca773] shadow-lg flex items-center justify-between text-left transition-all shrink-0 overflow-hidden box-border'
+                    card.className = 'record-item-card relative parchment-theme rounded-2xl px-[2.5cqh] py-0 border-[#dca773] shadow-lg flex items-center justify-between text-left transition-all shrink-0 overflow-hidden box-border'
                         + (hasDetail ? ' hover:brightness-105 active:scale-[0.99] cursor-pointer' : '');
                     card.style.borderWidth = '0.4cqh';
                     card.style.height = '10cqh';
                     card.style.width = '80cqh';
-                    card.style.minHeight = '10cqh';
-                    card.style.maxHeight = '10cqh';
                     card.style.aspectRatio = '8 / 1';
 
                     let badgeColor = 'bg-[#5a4231] text-white';
