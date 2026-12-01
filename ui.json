@@ -1,7 +1,7 @@
 {
 "ui": {
 "titleLogo": {
-"path": "",
+"path": "resources/textures/logo.png",
 "scale": 100
 },
 "titlePlayBtn": {
@@ -25,7 +25,7 @@
 "scale": 100
 },
 "gameBg": {
-"path": "resources/textures/",
+"path": "resources/textures/game_bg.png",
 "scale": 100
 },
 "gameTile": {
