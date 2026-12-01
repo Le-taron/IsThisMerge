@@ -710,18 +710,73 @@
                 const data = await response.json();
                 soundConfig = data.sounds || {};
 
+                const createAudio = (path, volume) => {
+                    if (typeof path !== 'string' || path.trim() === "") return null;
+                    const audio = new Audio();
+                    audio.preload = 'auto';
+                    audio.src = path.trim();
+                    audio.volume = volume !== undefined ? Math.max(0, Math.min(1, volume)) : 1.0;
+                    return audio;
+                };
+
                 for (const key in soundConfig) {
                     const cfg = soundConfig[key];
-                    if (cfg && cfg.path && cfg.path.trim() !== "") {
-                        const audio = new Audio();
-                        audio.preload = 'auto';
-                        audio.src = cfg.path;
-                        audio.volume = cfg.volume !== undefined ? Math.max(0, Math.min(1, cfg.volume)) : 1.0;
-                        loadedSounds[key] = audio;
+                    if (!cfg) continue;
+
+                    const audioList = [];
+
+                    if (Array.isArray(cfg)) {
+                        cfg.forEach(item => {
+                            if (typeof item === 'string') {
+                                const audio = createAudio(item, 1.0);
+                                if (audio) audioList.push(audio);
+                            } else if (item && item.path) {
+                                const audio = createAudio(item.path, item.volume);
+                                if (audio) audioList.push(audio);
+                            }
+                        });
+                    } else if (Array.isArray(cfg.paths)) {
+                        cfg.paths.forEach(p => {
+                            const audio = createAudio(p, cfg.volume);
+                            if (audio) audioList.push(audio);
+                        });
+                    } else if (Array.isArray(cfg.path)) {
+                        cfg.path.forEach(p => {
+                            const audio = createAudio(p, cfg.volume);
+                            if (audio) audioList.push(audio);
+                        });
+                    } else if (cfg.path) {
+                        const audio = createAudio(cfg.path, cfg.volume);
+                        if (audio) audioList.push(audio);
+                    }
+
+                    if (audioList.length > 0) {
+                        loadedSounds[key] = audioList;
                     }
                 }
             } catch (error) {
                 console.log('sounds.json Load Failed:', error);
+            }
+        }
+
+        function hasLoadedSound(key) {
+            return Array.isArray(loadedSounds[key]) && loadedSounds[key].length > 0;
+        }
+
+        function playSound(key) {
+            try {
+                const soundList = loadedSounds[key];
+                if (!soundList || soundList.length === 0) return false;
+                const baseAudio = soundList.length === 1
+                    ? soundList[0]
+                    : soundList[Math.floor(Math.random() * soundList.length)];
+                const soundInstance = baseAudio.cloneNode();
+                soundInstance.volume = baseAudio.volume;
+                soundInstance.play().catch(() => {});
+                return true;
+            } catch (error) {
+                console.log('Sound Play Failed:', key, error);
+                return false;
             }
         }
 
@@ -2586,6 +2641,7 @@
             grid[r][c].level = nextSpawnLevel;
             grid[r][c].scale = 0;
             grid[r][c].bounce = 1;
+            playSound('mineralSpawn');
             
             discoveredMinerals.add(nextSpawnLevel);
             gameStats.discoveryCount[nextSpawnLevel]++;
@@ -2779,6 +2835,7 @@
             if (isAdjacent && isSameLevel) {
                 const newLevel = firstCell.level + 1;
                 if (newLevel <= MAX_LEVEL) {
+                    playSound('mineralMerge');
                     gameStats.totalMerges++; 
                     gameStats.discoveryCount[newLevel]++;
                     cell.level = newLevel;
@@ -3011,6 +3068,19 @@
 
         window.addEventListener('resize', resize);
 
+        // 별도 사운드가 지정되지 않은 모든 버튼 클릭 시 기본 버튼 사운드 재생
+        document.addEventListener('pointerdown', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn || btn.disabled || btn.classList.contains('pointer-events-none')) return;
+
+            const customSoundKey = btn.dataset.sound;
+            if (customSoundKey && hasLoadedSound(customSoundKey)) return;
+            if (btn.id === 'dictionary-btn' && hasLoadedSound('dictOpen')) return;
+            if (btn.id === 'spawn-btn' && hasLoadedSound('mineralSpawn')) return;
+
+            playSound('buttonClick');
+        });
+
         // 스킬 버튼 이벤트
         document.getElementById('skill-pin-btn').addEventListener('pointerdown', (e) => {
             e.preventDefault();
@@ -3238,6 +3308,7 @@
 
             if (isAwaitingRemoveSelection) {
                 if (clickedR !== -1 && grid[clickedR][clickedC].level > 0) {
+                    playSound('mineralDestroy');
                     gameStats.skillUsage.hammer++;
                     const targetCell = grid[clickedR][clickedC];
                     gameStats.miningCount[targetCell.level]++; 
