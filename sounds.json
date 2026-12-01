@@ -7,6 +7,26 @@
 "dictPageTurn": {
 "path": "resources/sounds/turn_book.wav",
 "volume": 1.0
+},
+"mineralSpawn": {
+"paths": [
+"resources/sounds/set_1.wav",
+"resources/sounds/set_2.wav",
+"resources/sounds/set_3.wav"
+],
+"volume": 1.0
+},
+"mineralMerge": {
+"path": "resources/sounds/merge.wav",
+"volume": 1.0
+},
+"mineralDestroy": {
+"path": "resources/sounds/breaking.wav",
+"volume": 1.0
+},
+"buttonClick": {
+"path": "resources/sounds/click.wav",
+"volume": 1.0
 }
 }
 }
