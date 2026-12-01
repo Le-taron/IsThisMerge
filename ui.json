@@ -21,11 +21,11 @@
 "scale": 100
 },
 "titleBg": {
-"path": "resources/textures/bg_crystal.png",
+"path": "resources/textures/game_bg.png",
 "scale": 100
 },
 "gameBg": {
-"path": "resources/textures/game_bg.png",
+"path": "resources/textures/",
 "scale": 100
 },
 "gameTile": {
