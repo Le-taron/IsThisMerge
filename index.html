@@ -636,7 +636,6 @@
     appId: "1:1086307366548:web:61e24e368448beb739e681"
   };
 
-
         let db = null;
         let isFirebaseReady = false;
 
@@ -777,18 +776,6 @@
             } catch (error) {
                 console.log('Sound Play Failed:', key, error);
                 return false;
-            }
-        }
-
-        function playSound(key) {
-            try {
-                const baseAudio = loadedSounds[key];
-                if (!baseAudio) return;
-                const soundInstance = baseAudio.cloneNode();
-                soundInstance.volume = baseAudio.volume;
-                soundInstance.play().catch(() => {});
-            } catch (error) {
-                console.log('Sound Play Failed:', key, error);
             }
         }
 
