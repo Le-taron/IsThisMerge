@@ -17,7 +17,7 @@
 "volume": 1.0
 },
 "mineralMerge": {
-"path": "resources/sounds/merge.wav",
+"path": "resources/sounds/merge_2.wav",
 "volume": 1.0
 },
 "mineralDestroy": {
